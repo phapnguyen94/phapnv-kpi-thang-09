@@ -4068,47 +4068,26 @@ function renderCl(){
  const kp=K.kpis,mc=K.mcp,ng=n=>Number(n)||0;
  const sec=(n,t,cls)=>`<div class="sec ${cls||''}"><b>${n}</b>${t}</div>`;
  const heat=p=>p>=1?'background:#dcfce7!important;color:#166534!important':p>=.8?'background:#fff4d6!important;color:#8a5a00!important':'background:#fde2e6!important;color:#b4183d!important';
- /* 1. dự báo */
- let tT=0,tA=0,fcT=0;
- const f1=kp.map(r=>{const a=r.actual,t=r.target,rr=a/EL,fc=a+rr*REM,need=REM?(t-a)/REM:0;tT+=t;tA+=a;fcT+=fc;
-  const tier=a>=t?['Đã đạt','pos']:fc>=t?['Về đích chắc','pos']:(need<=rr*1.35?['Kéo được','wn']:['Khó','neg']);return {r,a,t,rr,fc,need,tier}}).sort((x,y)=>y.a/y.t-x.a/x.t);
- const cnt={};f1.forEach(x=>cnt[x.tier[0]]=(cnt[x.tier[0]]||0)+1);
- const rrT=tA/EL,needT=REM?(tT-tA)/REM:0;
- let h=`<div class="h1">Chốt tháng 11/2026 – Dự báo & chẩn đoán</div><div class="sub">Dữ liệu đến ${M.updated} · ngày công ${EL}/${WD} · còn ${REM} ngày công · Team SS Pháp</div>`;
- h+=`<div class="cards"><div class="kc"><small>Dự báo cuối tháng (theo run-rate)</small><b>${tr(fcT)} tr</b><span>${pc(fcT/tT)} chỉ tiêu ${tr(tT)} tr · hiện ${tr(tA)} tr</span></div>
- <div class="kc c2"><small>Cần mỗi ngày công còn lại</small><b>${tr(needT)} tr</b><span>so với run-rate ${tr(rrT)} tr/ngày = ${(needT/rrT).toFixed(2).replace('.',',')} lần</span></div>
- <div class="kc c4"><small>Phân loại ĐDKD</small><b>${(cnt['Đã đạt']||0)+(cnt['Về đích chắc']||0)} / ${f1.length}</b><span>Đạt/chắc đạt · Kéo được: ${cnt['Kéo được']||0} · Khó: ${cnt['Khó']||0}</span></div></div>`;
- h+=sec('1','Dự báo cuối tháng theo ĐDKD');
- h+=`<div class="wrap"><table><thead><tr><th class="nm" style="text-align:left">ĐDKD</th><th>Chỉ tiêu (tr)</th><th>Thực hiện (tr)</th><th>% đạt</th><th>Run-rate (tr/ngày)</th><th>Dự báo (tr)</th><th>% dự báo</th><th>Còn thiếu (tr)</th><th>Cần/ngày còn lại (tr)</th><th>Cần ÷ run-rate</th><th>Phân loại</th></tr></thead><tbody>`+
- f1.map(x=>{const g=x.t-x.a;return `<tr><td class="nm">${esc2(x.r.rep)}</td><td>${tr(x.t)}</td><td>${tr(x.a)}</td><td><b>${pc(x.a/x.t)}</b></td><td>${tr(x.rr)}</td><td>${tr(x.fc)}</td><td style="${heat(x.fc/x.t)}">${pc(x.fc/x.t)}</td><td>${g>0?tr(g):'–'}</td><td>${g>0?tr(x.need):'–'}</td><td>${g>0?(x.need/x.rr).toFixed(2).replace('.',','):'–'}</td><td><span class="pill ${x.tier[1]==='pos'?'':x.tier[1]==='wn'?'o':'g'}" ${x.tier[1]==='neg'?'style="background:#fde2e6;color:#b4183d"':''}>${x.tier[0]}</span></td></tr>`}).join('')+
- `<tr style="font-weight:800;background:#eef2ff"><td class="nm">TỔNG TEAM</td><td>${tr(tT)}</td><td>${tr(tA)}</td><td>${pc(tA/tT)}</td><td>${tr(rrT)}</td><td>${tr(fcT)}</td><td>${pc(fcT/tT)}</td><td>${tr(Math.max(tT-tA,0))}</td><td>${tr(needT)}</td><td>${(needT/rrT).toFixed(2).replace('.',',')}</td><td></td></tr></tbody></table></div>
- <div class="note">Run-rate = doanh số ÷ ${EL} ngày công. Dự báo = doanh số + run-rate × ${REM} ngày còn lại. <b>Kéo được</b> = số cần/ngày ≤ 1,35 lần run-rate (cần đẩy mạnh nhưng khả thi). <b>Khó</b> = vượt 1,35 lần. Ngày CN không tính ngày công.</div>`;
- /* 2. chẩn đoán */
- const A={};mc.forEach(c=>{const a=A[c.rep]||(A[c.rep]={n:0,act:0,ord:0,ds:0});a.n++;if(c.purchased){a.act++;a.ord+=ng(c.ordCount);a.ds+=ng(c.totalSales)}});
- const sum=Object.values(A).reduce((s,a)=>({n:s.n+a.n,act:s.act+a.act,ord:s.ord+a.ord,ds:s.ds+a.ds}),{n:0,act:0,ord:0,ds:0});
- const tm={aso:sum.act/sum.n,drop:sum.ds/sum.ord,frq:sum.ord/sum.act};
- const rows2=Object.keys(A).map(n=>{const a=A[n],k=kp.find(x=>x.rep===n)||{};const m={aso:a.act/a.n,drop:a.ord?a.ds/a.ord:0,frq:a.act?a.ord/a.act:0};
-  const ix={aso:m.aso/tm.aso,drop:m.drop/tm.drop,frq:m.frq/tm.frq};const w=Object.keys(ix).sort((x,y)=>ix[x]-ix[y])[0];return {n,a,m,ix,w,pct:k.target?k.actual/k.target:0}}).sort((x,y)=>x.pct-y.pct);
- const lb={aso:'ASO (ít quầy có đơn)',drop:'Drop size (đơn nhỏ)',frq:'Tần suất (ít đơn/quầy)'};
- h+=sec('2','Chẩn đoán: thiếu vì ASO, drop size hay tần suất','o');
- h+=`<div class="wrap"><table><thead><tr><th class="nm" style="text-align:left">ĐDKD (xếp % đạt thấp → cao)</th><th>% đạt CT</th><th>Quầy MCP</th><th>Có đơn</th><th>ASO %</th><th>Drop size (nghìn đ/đơn)</th><th>Đơn / quầy có đơn</th><th>Chỉ số ASO</th><th>Chỉ số Drop</th><th>Chỉ số Tần suất</th><th>Điểm yếu nhất</th></tr></thead><tbody>`+
- rows2.map(x=>`<tr><td class="nm">${esc2(x.n)}</td><td><b>${pc(x.pct)}</b></td><td>${x.a.n}</td><td>${x.a.act}</td><td>${pc(x.m.aso)}</td><td>${(x.m.drop/1e3).toLocaleString('vi-VN',{maximumFractionDigits:0})}</td><td>${x.m.frq.toFixed(2).replace('.',',')}</td>${['aso','drop','frq'].map(k=>`<td style="${heat(x.ix[k]>=1?1:x.ix[k]>=.9?.85:.5)}">${(x.ix[k]*100).toFixed(0)}</td>`).join('')}<td>${x.ix[x.w]<.93?`<span class="pill o">${lb[x.w]}</span>`:'<span class="pill">Cân đối</span>'}</td></tr>`).join('')+
- `<tr style="font-weight:800;background:#eef2ff"><td class="nm">TEAM (mốc 100)</td><td>${pc(tA/tT)}</td><td>${sum.n}</td><td>${sum.act}</td><td>${pc(tm.aso)}</td><td>${(tm.drop/1e3).toLocaleString('vi-VN',{maximumFractionDigits:0})}</td><td>${tm.frq.toFixed(2).replace('.',',')}</td><td>100</td><td>100</td><td>100</td><td></td></tr></tbody></table></div>
- <div class="note">Chỉ số = giá trị của ĐDKD ÷ trung bình team × 100. Dưới 93 là điểm yếu cần coaching: ASO thấp → đi đủ tuyến, mở lại quầy chưa có đơn; Drop size thấp → gợi ý thêm SKU/combo mỗi đơn; Tần suất thấp → ghé lại quầy đúng chu kỳ. Chỉ đo quầy trong MCP (có đơn T11).</div>`;
+ let h=`<div class="h1">Chốt tháng 11/2026</div><div class="sub">Dữ liệu đến ${M.updated} · ngày công ${EL}/${WD} · Team SS Pháp</div>`;
  /* 3. rơi rụng & 4. quầy mới */
  const lost=mc.filter(c=>!c.purchased&&ng(c.threeMonthSales)>0).map(c=>({...c,rr:ng(c.threeMonthSales)/3})).sort((a,b)=>b.rr-a.rr);
  const neu=mc.filter(c=>c.purchased&&ng(c.threeMonthSales)<=0);
  const byRep={};lost.forEach(c=>{const o=byRep[c.rep]||(byRep[c.rep]={n:0,v:0,nw:0,wv:0});o.n++;o.v+=c.rr});neu.forEach(c=>{const o=byRep[c.rep]||(byRep[c.rep]={n:0,v:0,nw:0,wv:0});o.nw++;o.wv+=ng(c.totalSales)});
  const lostV=lost.reduce((s,c)=>s+c.rr,0),neuV=neu.reduce((s,c)=>s+ng(c.totalSales),0);
- h+=sec('3','Quầy rơi rụng & quầy mới','r');
+ h+=sec('1','Quầy rơi rụng & quầy mới (bấm vào ĐDKD để xem chi tiết quầy)','r');
  h+=`<div class="cards"><div class="kc c3"><small>Quầy rơi rụng (có đơn 3 tháng, T11 chưa có đơn)</small><b>${lost.length}</b><span>Mất khoảng ${tr(lostV)} tr/tháng theo bình quân 3 tháng</span></div><div class="kc"><small>Quầy mới/hồi sinh (T11 có đơn, 3 tháng trước chưa có)</small><b>${neu.length}</b><span>Đã bán ${tr(neuV)} tr trong T11</span></div><div class="kc c2"><small>Bù lại</small><b>${tr(neuV-lostV)} tr</b><span>quầy mới trừ phần rơi rụng (tương đối)</span></div></div>`;
- h+=`<div class="wrap"><table><thead><tr><th class="nm" style="text-align:left">ĐDKD</th><th>Quầy rơi rụng</th><th>Mất / tháng (tr)</th><th>Quầy mới</th><th>DS quầy mới (tr)</th><th>Chênh (tr)</th></tr></thead><tbody>`+
- Object.keys(byRep).sort((a,b)=>byRep[b].v-byRep[a].v).map(n=>{const o=byRep[n];const d=o.wv-o.v;return `<tr><td class="nm">${esc2(n)}</td><td>${o.n}</td><td class="neg">${tr(o.v)}</td><td>${o.nw}</td><td class="pos">${tr(o.wv)}</td><td class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${tr(d)}</td></tr>`}).join('')+`</tbody></table></div>`;
- h+=`<div class="ttl" style="margin-top:14px">Top 30 quầy rơi rụng cần ghé lại <small>xếp theo bình quân 3 tháng</small></div><div class="wrap"><table><thead><tr><th>#</th><th class="nm" style="text-align:left">Tên cửa hàng</th><th>Mã KH</th><th>ĐDKD</th><th>Loại</th><th>Tuyến</th><th>Phường</th><th>BQ 3 tháng (tr/tháng)</th></tr></thead><tbody>`+
- lost.slice(0,30).map((c,i)=>`<tr><td>${i+1}</td><td class="nm">${esc2(c.customer)}</td><td>${esc2(c.customerCode)}</td><td>${esc2(c.rep)}</td><td>${esc2(c.type||'')}</td><td>${esc2(c.routeDay||'')}</td><td>${esc2(c.ward||'')}</td><td class="neg">${tr(c.rr)}</td></tr>`).join('')+`</tbody></table></div>`;
+ const lostBy={},neuBy={};lost.forEach(c=>(lostBy[c.rep]=lostBy[c.rep]||[]).push(c));neu.forEach(c=>(neuBy[c.rep]=neuBy[c.rep]||[]).push(c));
+ const repsL=Object.keys(byRep).sort((a,b)=>byRep[b].v-byRep[a].v);
+ h+=`<div class="wrap"><table id="clDrill"><thead><tr><th class="nm" style="text-align:left">ĐDKD</th><th>Quầy rơi rụng</th><th>Mất / tháng (tr)</th><th>Quầy mới</th><th>DS quầy mới (tr)</th><th>Chênh (tr)</th></tr></thead><tbody>`+
+ repsL.map((n,i)=>{const o=byRep[n],d=o.wv-o.v;
+  const det=(lostBy[n]||[]).map((c,j)=>`<tr><td>${j+1}</td><td class="nm">${esc2(c.customer)}</td><td>${esc2(c.customerCode)}</td><td>${esc2(c.type||'')}</td><td>${esc2(c.routeDay||'')}</td><td>${esc2(c.ward||'')}</td><td class="neg">${tr(c.rr)}</td></tr>`).join('');
+  const dn=(neuBy[n]||[]).map(c=>`<tr><td>•</td><td class="nm">${esc2(c.customer)}</td><td>${esc2(c.customerCode)}</td><td>${esc2(c.type||'')}</td><td>${esc2(c.routeDay||'')}</td><td>${esc2(c.ward||'')}</td><td class="pos">${tr(ng(c.totalSales))}</td></tr>`).join('');
+  return `<tr class="cl-r" data-i="${i}" style="cursor:pointer"><td class="nm"><span class="cl-ar">▸</span> ${esc2(n)}</td><td>${o.n}</td><td class="neg">${tr(o.v)}</td><td>${o.nw}</td><td class="pos">${tr(o.wv)}</td><td class="${d>=0?'pos':'neg'}">${d>=0?'+':''}${tr(d)}</td></tr>
+  <tr class="cl-d" id="cld${i}" style="display:none"><td colspan="6" style="padding:0;background:#f7f9ff"><div style="padding:8px 12px"><b>Quầy rơi rụng (${o.n}) – xếp theo bình quân 3 tháng (tr/tháng)</b><table style="margin-top:6px"><thead><tr><th>#</th><th class="nm" style="text-align:left">Tên cửa hàng</th><th>Mã KH</th><th>Loại</th><th>Tuyến</th><th>Phường</th><th>BQ 3 tháng (tr)</th></tr></thead><tbody>${det||'<tr><td colspan="7">Không có</td></tr>'}</tbody></table>${dn?`<b style="display:block;margin-top:10px">Quầy mới/hồi sinh (${o.nw}) – doanh số T11 (tr)</b><table style="margin-top:6px"><thead><tr><th></th><th class="nm" style="text-align:left">Tên cửa hàng</th><th>Mã KH</th><th>Loại</th><th>Tuyến</th><th>Phường</th><th>DS T11 (tr)</th></tr></thead><tbody>${dn}</tbody></table>`:''}</div></td></tr>`}).join('')+`</tbody></table></div>
+ <div class="note">Quầy rơi rụng = có đơn trong 3 tháng gần nhất nhưng T11 chưa có đơn. Quầy mới = T11 có đơn, 3 tháng trước chưa có.</div>`;
  /* 5. mix ngành */
  const NG=[['Seasoning','Gia vị'],['Convenience','Mì/CF'],['HomeCare','HMP'],['Refreshment','NGK'],['Processed','Meat'],['Coffee','Cà phê']];
- h+=sec('4','Mix ngành hàng: % đạt chỉ tiêu từng ngành');
+ h+=sec('2','Mix ngành hàng: % đạt chỉ tiêu từng ngành');
  const tot={};NG.forEach(g=>tot[g[0]]=[0,0]);
  h+=`<div class="wrap"><table><thead><tr><th class="nm" style="text-align:left">ĐDKD</th>${NG.map(g=>`<th>${g[1]}</th>`).join('')}<th>Ngành thiếu nhất (tr)</th></tr></thead><tbody>`+
  kp.slice().sort((a,b)=>a.actual/a.target-b.actual/b.target).map(r=>{let worst=null;const cells=NG.map(g=>{const t=ng(r['sellout'+g[0]+'Target']),a=ng(r['sellout'+g[0]+'Actual']);tot[g[0]][0]+=t;tot[g[0]][1]+=a;if(!t)return '<td>–</td>';const p=a/t;if(!worst||t-a>worst[1])worst=[g[1],t-a];return `<td style="${heat(p)}" title="CT ${tr(t)} · TH ${tr(a)}">${pc(p)}</td>`});
@@ -4119,7 +4098,7 @@ function renderCl(){
  const days=CD.days,teamD=days.map((d,i)=>Object.values(CD.rows).reduce((s,v)=>s+(v[i]||0),0));
  const wkI=days.map((d,i)=>i).filter(i=>CD.dow[i]!=='CN'),avg=wkI.reduce((a,i)=>a+teamD[i],0)/wkI.length,mx=Math.max(...teamD);
  const wk={};days.forEach((d,i)=>{const w=CD.dow[i];if(w!=='CN')(wk[w]=wk[w]||[]).push(teamD[i])});
- h+=sec('5','Nhịp doanh số theo ngày','o');
+ h+=sec('3','Nhịp doanh số theo ngày','o');
  h+=`<div class="wrap"><table><thead><tr><th>Ngày</th><th>Thứ</th><th>Doanh số (tr)</th><th>So với TB ngày</th><th style="min-width:260px;text-align:left">Biểu đồ</th></tr></thead><tbody>`+
  days.map((d,i)=>{const p=teamD[i]/avg,cn=CD.dow[i]==='CN';return `<tr><td><b>${d}</b></td><td>${CD.dow[i]}</td><td>${tr(teamD[i])}</td><td style="${cn?'':heat(p>=1?1:p>=.7?.85:.5)}">${cn?'CN':(p*100).toFixed(0)+'%'}</td><td style="text-align:left"><div class="bar" style="height:10px;width:100%"><i style="width:${teamD[i]/mx*100}%;background:${p>=1?'#2fa35a':p>=.7?'#e2a100':'#d6244f'}"></i></div></td></tr>`}).join('')+`</tbody></table></div>
  <div class="note">TB ngày = ${tr(avg)} tr (tính ${wkI.length} ngày làm việc, không tính Chủ nhật). Trung bình theo thứ: ${Object.keys(wk).map(w=>`${w}: <b>${tr(wk[w].reduce((a,b)=>a+b,0)/wk[w].length)}</b>`).join(' · ')}. Ngày thấp hơn 70% TB cần xem lại: ĐDKD nghỉ, thiếu đơn trong file hay tuyến yếu. Ngày cuối trong dữ liệu có thể mới là một phần ngày.</div>`;
@@ -4128,7 +4107,7 @@ function renderCl(){
  T.hv.filter(x=>x.team==='Nguyễn Văn Pháp'&&x.kq==='CHƯA ĐẠT'&&x.pct>=.8).forEach(x=>{const o=hvN[x.rep]||(hvN[x.rep]={n:0,g:0});o.n++;o.g+=Math.max(x.ct-x.th,0)});
  T.dp.filter(x=>x.el&&x.tgd>0&&x.thd<x.tgd&&x.thd/x.tgd>=.8).forEach(x=>{const o=dpN[x.rep]||(dpN[x.rep]={n:0,g:0,r:0});o.n++;o.g+=x.tgd-x.thd;o.r+=ng(x.max)});
  lost.forEach(c=>{const o=lostN[c.rep]||(lostN[c.rep]={n:0,v:0});o.n++;o.v+=c.rr});
- h+=sec('6','Đòn bẩy cuối tháng: việc nào lấy được tiền nhanh nhất');
+ h+=sec('4','Đòn bẩy cuối tháng: việc nào lấy được tiền nhanh nhất');
  h+=`<div class="wrap"><table><thead><tr><th class="nm" style="text-align:left">ĐDKD</th><th>Còn thiếu CT (tr)</th><th>HV gần đạt (≥80%)</th><th>DS thiếu để đạt (tr)</th><th>Suất trưng bày ≥80%</th><th>DS thiếu (tr)</th><th>Thưởng tối đa các suất (nghìn)</th><th>Quầy rơi rụng</th><th>BQ 3 tháng (tr)</th><th>Việc làm trước</th></tr></thead><tbody>`+
  kp.slice().sort((a,b)=>(b.target-b.actual)-(a.target-a.actual)).map(r=>{const g=Math.max(r.target-r.actual,0),a=hvN[r.rep]||{n:0,g:0},b=dpN[r.rep]||{n:0,g:0,r:0},c=lostN[r.rep]||{n:0,v:0};
   const opts=[['Chốt hội viên gần đạt',a.g],['Đẩy nốt suất trưng bày',b.g],['Ghé lại quầy rơi rụng',c.v]].sort((x,y)=>y[1]-x[1]);
@@ -4136,11 +4115,12 @@ function renderCl(){
  <div class="note">Hội viên gần đạt = chưa đạt mức thưởng nhưng đã ≥80% chỉ tiêu hội viên. Trưng bày = suất đủ điều kiện, đã ≥80% chỉ tiêu tích lũy. DS thiếu là tiền còn phải bán thêm để đạt chỉ tiêu của hội viên/suất đó; phần này có thể trùng với doanh số cần để đạt chỉ tiêu tháng nên không cộng ngang các cột.</div>`;
  /* 8. tập trung */
  const top={};mc.filter(c=>c.purchased).forEach(c=>(top[c.rep]=top[c.rep]||[]).push(ng(c.totalSales)));
- h+=sec('7','Mức độ phụ thuộc vào quầy lớn','r');
+ h+=sec('5','Mức độ phụ thuộc vào quầy lớn','r');
  h+=`<div class="wrap"><table><thead><tr><th class="nm" style="text-align:left">ĐDKD</th><th>Quầy có đơn</th><th>Quầy lớn nhất (% DS)</th><th>Top 5 (% DS)</th><th>Top 10 (% DS)</th><th>Cảnh báo</th></tr></thead><tbody>`+
  Object.keys(top).map(n=>{const v=top[n].sort((a,b)=>b-a),t=v.reduce((a,b)=>a+b,0),s=k=>v.slice(0,k).reduce((a,b)=>a+b,0)/t;return {n,c:v.length,t1:s(1),t5:s(5),t10:s(10)}}).sort((a,b)=>b.t10-a.t10).map(x=>`<tr><td class="nm">${esc2(x.n)}</td><td>${x.c}</td><td>${pc(x.t1)}</td><td>${pc(x.t5)}</td><td><b>${pc(x.t10)}</b></td><td>${x.t10>=.3?'<span class="pill o">Phụ thuộc quầy lớn</span>':x.t1>=.1?'<span class="pill o">1 quầy &gt;10%</span>':'<span class="pill">Phân tán tốt</span>'}</td></tr>`).join('')+`</tbody></table></div>
  <div class="note">Top 10 chiếm từ 30% doanh số trở lên nghĩa là mất 1–2 quầy lớn là hụt chỉ tiêu. Nên giữ chặt chu kỳ ghé và tồn hàng của nhóm quầy này.</div>`;
  el('content').innerHTML=`<div id="v11">${h}</div>`;
+ el('content').querySelectorAll('#clDrill tr.cl-r').forEach(r=>r.onclick=()=>{const d=document.getElementById('cld'+r.dataset.i),o=d.style.display==='none';d.style.display=o?'table-row':'none';r.querySelector('.cl-ar').textContent=o?'▾':'▸'});
 }
 
 function renderRv11(){
