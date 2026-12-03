@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612031436";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612031447";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -2155,45 +2155,127 @@ const FXH={open:new Set(),g:{},co:new Set(),cf:{}};
 const HVG=[['dai','VIP Đại sứ'],['vip3','VIP3'],['vip5','VIP5'],['si','VIP Sỉ'],['le','Lẻ']];
 function hvGrp(h){return h.grp==='BRAND_VIPDAISU'?'dai':h.ty==='VIP3'?'vip3':h.ty==='VIP5'?'vip5':h.ty==='VIPSI'?'si':'le'}
 function fxhvReps(){const D=window.T11_DATA;return (D.reps||[]).filter(r=>!D.fxScope||r.team===D.fxScope||true)}
+const dkr=h=>h.replace(/<td/g,'<td style="background:#13235f!important;color:#fff!important"');
+function hvpCss(){if(document.getElementById('hvp-css'))return;const s=document.createElement('style');s.id='hvp-css';s.textContent=`
+.hvp{margin:26px 0 30px;font-family:inherit}
+.hvp *{box-sizing:border-box}
+.hvp-hero{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px 20px 0 0;background:linear-gradient(105deg,#101f63 0%,#2347c9 58%,#e05a00 130%);color:#fff;flex-wrap:wrap}
+.hvp-hero .ic{flex:0 0 52px;height:52px;border-radius:15px;background:rgba(255,255,255,.17);display:grid;place-items:center;font-size:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.hvp-hero .tx{flex:1;min-width:240px}
+.hvp-hero small{display:block;font-size:11px;letter-spacing:.16em;opacity:.78;font-weight:700}
+.hvp-hero h3{margin:3px 0 0;font-size:21px;font-weight:800;color:#fff;letter-spacing:.01em}
+.hvp-hero p{margin:4px 0 0;font-size:12.5px;opacity:.88;font-weight:500}
+.hvp-hero .acts{display:flex;gap:8px}
+.hvp-hero .acts button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 14px;font:700 12.5px inherit;font-family:inherit;cursor:pointer}
+.hvp-hero .acts button:hover{background:rgba(255,255,255,.28)}
+.hvp-body{background:#fff;border:1px solid #d9e1f5;border-top:0;border-radius:0 0 20px 20px;padding:18px;box-shadow:0 8px 28px rgba(30,50,120,.08)}
+.hvp-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-bottom:16px}
+.hvp-kc{position:relative;border-radius:16px;padding:14px 16px 13px;background:linear-gradient(180deg,#fbfcff,#f2f5fe);border:1px solid #dfe6f8;border-left:6px solid var(--c,#2f55d4);overflow:hidden}
+.hvp-kc label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;color:#5b678d;text-transform:uppercase}
+.hvp-kc>b{display:block;margin:5px 0 3px;font-size:28px;line-height:1.1;font-weight:800;color:var(--c,#2f55d4);letter-spacing:-.01em}
+.hvp-kc>b em{font-style:normal;font-size:14px;font-weight:700;color:#6a7596;margin-left:4px}
+.hvp-kc>span{display:block;font-size:12px;color:#55608a;line-height:1.5}.hvp-kc>span b{display:inline;font-size:inherit;color:#1f2f6b;font-weight:800}
+.hvp-kc .pb{margin-top:9px;height:8px;border-radius:6px;background:#e3e8f7;overflow:hidden}
+.hvp-kc .pb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--c,#2f55d4),#7ea0ff)}
+.hvp-legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;font-size:12px;color:#55608a}
+.hvp-legend b{color:#26325d}
+.hvp-g{display:inline-block;min-width:34px;padding:3px 9px;border-radius:999px;font-weight:800;font-size:13px;text-align:center;background:var(--bg);color:var(--fg)}
+.hvp-g.z{background:transparent;color:#b6bfd9;font-weight:600}
+.hvp-g.dai{--bg:#efe3ff;--fg:#6b21c8}.hvp-g.vip3{--bg:#dfe8ff;--fg:#1f48c4}.hvp-g.vip5{--bg:#d9f5e6;--fg:#12804a}.hvp-g.si{--bg:#fff0cf;--fg:#a35a00}.hvp-g.le{--bg:#e9edf5;--fg:#47526f}
+.hvp-sw{display:inline-block;width:11px;height:11px;border-radius:4px;vertical-align:-1px;margin-right:5px;background:var(--fg)}
+.hvp-wrap{overflow:auto;border:1px solid #dfe6f8;border-radius:14px;max-height:640px}
+table.hvp-t{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px;font-size:13px}
+.hvp-t th{position:sticky;top:0;z-index:3;padding:9px 10px;text-align:center;color:#fff;font-weight:800;font-size:12px;letter-spacing:.02em;border-right:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.hvp-t thead th.dvd{background-image:none!important}
+.hvp-t thead tr:nth-child(2) th.a3{background:#0f8a54!important;color:#fff!important}
+.hvp-t thead tr:nth-child(2) th{top:37px;font-size:11.5px;font-weight:700;filter:brightness(.88)}
+#content .hvp table.hvp-t thead th.a0{background:#1a2a73!important;color:#fff!important;text-align:left;left:0;z-index:5;min-width:190px}
+.hvp-t th.a1{background:#7a3de0}.hvp-t th.a2{background:#2f55d4}.hvp-t th.a3{background:#16995f}.hvp-t th.a4{background:#d97a00}.hvp-t th.a5{background:#c2185b}
+.hvp-t td{padding:9px 10px;text-align:center;border-bottom:1px solid #edf0fa;background:#fff;white-space:nowrap;color:#26325d}
+.hvp-t tbody tr:nth-child(even) td{background:#f8faff}
+.hvp-t td.nm{position:sticky;left:0;z-index:2;text-align:left;font-weight:800;background:inherit;box-shadow:2px 0 0 #edf0fa;color:#16255f}
+.hvp-t tbody tr[data-hv-r]:hover td,.hvp-t tbody tr[data-cb-r]:hover td{background:#eaf0ff!important;cursor:pointer}
+.hvp-t td.nm .rk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#e5ebff;color:#2347c9;font-size:11px;font-weight:800;margin-right:8px}
+.hvp-t td.nm .ar{display:inline-block;width:14px;color:#e05a00;font-weight:900}
+.hvp-t td.big{font-weight:800;font-size:14px}
+.hvp-t td.dvd,.hvp-t th.dvd{border-left:2px solid #cfd8f3}
+.hvp-pb{position:relative;height:22px;min-width:104px;border-radius:11px;background:#e8edfa;overflow:hidden}
+.hvp-pb i{position:absolute;left:0;top:0;bottom:0;border-radius:0 11px 11px 0;background:linear-gradient(90deg,#f59e0b,#f6c453)}
+.hvp-pb.m i{background:linear-gradient(90deg,#3b82f6,#7ea8ff)}.hvp-pb.h i{background:linear-gradient(90deg,#16a34a,#5fd48f)}.hvp-pb.l i{background:linear-gradient(90deg,#ef4444,#ff8a8a)}
+.hvp-pb b{position:relative;display:block;line-height:22px;font-size:12px;font-weight:800;color:#14213f;text-shadow:0 0 3px #fff}
+.hvp-n{display:inline-block;min-width:34px;padding:3px 10px;border-radius:9px;font-weight:800;font-size:13px}
+.hvp-n.ok{background:#d9f5e6;color:#0f7a45}.hvp-n.no{background:#eef0f7;color:#8a94b3}.hvp-n.bl{background:#dfe8ff;color:#1f48c4}.hvp-n.or{background:#ffe9cc;color:#b45309}
+#content .hvp table.hvp-t tbody tr.tot td{background:#13235f!important;color:#fff;font-weight:800;border-bottom:0;position:sticky;bottom:0;z-index:2}
+#content .hvp table.hvp-t tbody tr.tot td.nm{background:#13235f!important;color:#fff;z-index:4}
+.hvp-t tbody tr.tot .hvp-g{--bg:rgba(255,255,255,.2)!important;--fg:#fff!important;background:rgba(255,255,255,.2)!important;color:#fff!important}.hvp-t tbody tr.tot td *{color:#fff!important}
+.hvp-t tbody tr.tot .hvp-n{background:rgba(255,255,255,.2)!important;color:#fff!important}
+.hvp-t tbody tr.tot .hvp-pb{background:rgba(255,255,255,.25)}
+.hvp-t tbody tr.tot .hvp-pb b{color:#fff!important;text-shadow:none}
+.hvp-det{padding:14px 16px 16px;background:linear-gradient(180deg,#f1f5ff,#fff);border-left:5px solid #e05a00}
+.hvp-det .hd{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:10px}
+.hvp-det .hd h4{margin:0;font-size:15.5px;color:#13235f;font-weight:800}
+.hvp-det .pills{display:flex;flex-wrap:wrap;gap:6px}
+.hvp-pill{border:1px solid #cdd7f3;background:#fff;color:#2b3a72;border-radius:999px;padding:5px 13px;font:700 12px inherit;font-family:inherit;cursor:pointer}
+.hvp-pill.on{background:#2347c9;border-color:#2347c9;color:#fff}
+.hvp-sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.hvp-sum div{background:#fff;border:1px solid #dfe6f8;border-radius:12px;padding:7px 12px;font-size:12px;color:#55608a}
+.hvp-sum div b{display:block;font-size:16px;color:#13235f}
+table.hvp-d{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px;background:#fff}
+.hvp-d th{padding:8px 10px;background:#33427f;color:#fff;font-size:11.5px;text-align:center;position:sticky;top:0;white-space:nowrap}
+.hvp-d td{padding:7px 10px;border-bottom:1px solid #edf0fa;text-align:center;white-space:nowrap}
+.hvp-d td.l,.hvp-d th.l{text-align:left}
+.hvp-d td small{color:#7280a8}
+.hvp-note{margin-top:12px;padding:11px 14px;border-radius:12px;background:#f4f7ff;border:1px dashed #c8d3f2;font-size:12px;line-height:1.55;color:#4d5a84}
+.hvp-note b{color:#1f2f6b}
+@media(max-width:700px){.hvp-hero h3{font-size:17px}.hvp-kc b{font-size:23px}}
+`;document.head.appendChild(s)}
+const f1v=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1}),pcv=v=>isFinite(v)?(v*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'–';
+const pbar=(p,k)=>{if(!isFinite(p))return '<span style="color:#b6bfd9">–</span>';const c=p>=1?'h':p>=.5?'m':p>0?'':'l';return `<div class="hvp-pb ${c||''}"><i style="width:${Math.max(0,Math.min(100,p*100)).toFixed(1)}%"></i><b>${pcv(p)}</b></div>`};
+const gchip=(k,n)=>`<span class="hvp-g ${n?k:'z'}">${n||'–'}</span>`;
+const kcard=(c,l,b,u,s,p)=>`<div class="hvp-kc" style="--c:${c}"><label>${l}</label><b>${b}${u?`<em>${u}</em>`:''}</b><span>${s}</span>${p!=null?`<div class="pb"><i style="width:${Math.max(0,Math.min(100,p*100)).toFixed(1)}%"></i></div>`:''}</div>`;
 function fxHv(wrap){
- const D=window.T11_DATA;if(!D.hv||!D.hv.length)return '';fxCss();
+ const D=window.T11_DATA;if(!D.hv||!D.hv.length)return '';hvpCss();
  const R=fxhvReps(),nm=new Set(R.map(r=>r.name)),H=D.hv.filter(h=>nm.has(h.rep));
- const M1=0.95,f1=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1}),pc=v=>isFinite(v)?(v*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'–';
+ const M1=0.95,f1=f1v,pc=pcv;
  const agg=L=>({n:L.length,g:Object.fromEntries(HVG.map(x=>[x[0],L.filter(h=>hvGrp(h)===x[0]).length])),m1:L.reduce((s,h)=>s+h.ct*M1,0),th:L.reduce((s,h)=>s+(h.th||0),0),mua:L.filter(h=>h.th>0).length,nv1:L.filter(h=>h.nv1>0).length,nv2:L.filter(h=>h.nv2f>0).length,dat:L.filter(h=>h.dat>0).length,thuong:L.reduce((s,h)=>s+(h.thuong||0),0)});
  const T=agg(H),ctAll=R.reduce((s,r)=>s+r.ct,0);
- const card=(c,t,b,s)=>`<div class="kc ${c}"><small>${t}</small><b>${b}</b><span>${s}</span></div>`;
- const cards=`<div class="cards">${card('c4','Quầy hội viên',T.n+' quầy',HVG.map(x=>x[1]+' '+T.g[x[0]]).join(' · '))}${card('','Doanh số nền Mức 1',f1(T.m1)+' Tr',pc(T.m1/ctAll)+' so với tổng CT tháng ('+f1(ctAll)+' Tr)')}${card('c2','Thực hiện doanh số hội viên',f1(T.th)+' Tr',pc(T.th/T.m1)+' so với DS nền Mức 1 · '+T.mua+'/'+T.n+' KH đã mua')}${card('c4','Đạt NV1 · NV2 · Thưởng',T.nv1+' · '+T.nv2+' · '+T.dat,'Thưởng dự kiến '+(T.thuong/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' Tr')}</div>`;
+ const cards=`<div class="hvp-k">${kcard('#7a3de0','Số quầy hội viên',T.n,'quầy',HVG.map(x=>x[1]+' <b>'+T.g[x[0]]+'</b>').join(' · '))}${kcard('#2347c9','Chỉ tiêu nền Mức 1',f1(T.m1),'Tr',pc(T.m1/ctAll)+' so với tổng chỉ tiêu tháng ('+f1(ctAll)+' Tr)',T.m1/ctAll)}${kcard('#16995f','Thực hiện doanh số',f1(T.th),'Tr','Đạt <b>'+pc(T.th/T.m1)+'</b> chỉ tiêu nền Mức 1 · '+T.mua+'/'+T.n+' KH đã mua',T.th/T.m1)}${kcard('#d97a00','Đạt NV1 · NV2 · Thưởng',T.nv1+' · '+T.nv2+' · '+T.dat,'','Thưởng dự kiến <b>'+(T.thuong/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' Tr</b>')}</div>`;
+ const lab=Object.fromEntries(HVG);
+ const legend=`<div class="hvp-legend"><b>Nhóm hội viên:</b>${HVG.map(x=>`<span><i class="hvp-sw hvp-g ${x[0]}" style="padding:0;min-width:0;background:var(--fg)"></i>${x[1]}</span>`).join('')}<span style="margin-left:auto">Thanh tiến độ: <b style="color:#dc2626">&lt;50%</b> · <b style="color:#2563eb">50–99%</b> · <b style="color:#16a34a">≥100% chỉ tiêu nền</b></span></div>`;
  const detail=(r,L)=>{const f=FXH.g[r.name]||'all',F=L.filter(h=>f==='all'||hvGrp(h)===f).sort((a,b)=>(b.th||0)-(a.th||0)||String(a.n).localeCompare(String(b.n)));
-  const bt=(k,t,n)=>`<button class="btn ${f===k?'on':''}" data-hv-gf="${k}" data-rep="${esc2(r.name)}">${t} (${n})</button>`;
-  const lab=Object.fromEntries(HVG);
-  return `<tr><td colspan="17" style="padding:0"><div class="det"><div class="tools"><b class="lb">${esc2(r.name)} · ${L.length} quầy hội viên</b>${bt('all','Tất cả',L.length)}${HVG.map(x=>bt(x[0],x[1],L.filter(h=>hvGrp(h)===x[0]).length)).join('')}</div><div class="wrap"><table class="bt"><thead><tr><th class="g5" style="text-align:left">Quầy</th><th class="g5">Nhóm</th><th class="g5">DS nền Mức 1 (đ)</th><th class="g5">Thực hiện (đ)</th><th class="g5">% Mức 1</th><th class="g5">NV1</th><th class="g5">NV2</th><th class="g5">Kết quả</th><th class="g5">Thưởng dự kiến (đ)</th></tr></thead><tbody>${F.map(h=>{const m1=h.ct*M1,p=h.th/m1;return `<tr><td class="nm" style="text-align:left">${esc2(h.n)} <small style="color:#6a7596">${esc2(h.c)}</small></td><td>${lab[hvGrp(h)]}</td><td>${N0(m1)}</td><td>${h.th>0?N0(h.th):'–'}</td><td>${h.th>0?`<span class="fxp ${p>=1?'g0':p>=.5?'g1':'gx'}">${pc(p)}</span>`:'–'}</td><td>${h.nv1>0?'<span class="fxp g0">Đạt</span>':'<span class="fxp gx">Chưa</span>'}</td><td>${h.nv2f>0?'<span class="fxp g0">Đạt</span>':'<span class="fxp gx">Chưa</span>'}</td><td>${h.dat>0?'<span class="fxp g0">'+esc2(h.kq)+'</span>':'<span class="fxp gx">Chưa đạt</span>'}</td><td>${h.thuong>0?N0(h.thuong):'–'}</td></tr>`}).join('')||'<tr><td colspan="9">Không có quầy phù hợp</td></tr>'}</tbody></table></div></div></td></tr>`};
- const row=(r,L)=>{const a=agg(L),o=FXH.open.has(r.name);return `<tr data-hv-r="${esc2(r.name)}" style="cursor:pointer"><td class="nm">${o?'▾':'▸'} ${esc2(r.name)}</td><td><b>${a.n}</b></td>${HVG.map(x=>`<td>${a.g[x[0]]||'–'}</td>`).join('')}<td>${f1(a.m1)}</td><td>${pc(a.m1/r.ct)}</td><td>${f1(a.th)}</td><td>${pc(a.th/a.m1)}</td><td>${a.mua}</td><td>${pc(a.mua/a.n)}</td><td>${a.nv1}</td><td>${a.nv2}</td><td><b>${a.dat}</b></td></tr>`+(o?detail(r,L):'')};
- let body=R.map(r=>row(r,H.filter(h=>h.rep===r.name))).join('');
- body+=`<tr class="tot"><td class="nm">TỔNG TEAM</td><td><b>${T.n}</b></td>${HVG.map(x=>`<td><b>${T.g[x[0]]}</b></td>`).join('')}<td><b>${f1(T.m1)}</b></td><td><b>${pc(T.m1/ctAll)}</b></td><td><b>${f1(T.th)}</b></td><td><b>${pc(T.th/T.m1)}</b></td><td><b>${T.mua}</b></td><td><b>${pc(T.mua/T.n)}</b></td><td><b>${T.nv1}</b></td><td><b>${T.nv2}</b></td><td><b>${T.dat}</b></td></tr>`;
- const head=`<tr><th class="nm g5" rowspan="2" style="min-width:170px">ĐDKD</th><th class="g3" colspan="6">Số quầy hội viên theo nhóm</th><th class="g1" colspan="2">DS nền Mức 1</th><th class="g2" colspan="2">Thực hiện doanh số</th><th class="g3" colspan="2">KH đã mua</th><th class="g1" colspan="3">Kết quả</th></tr><tr><th class="s1">Tổng</th>${HVG.map(x=>`<th class="s1">${x[1]}</th>`).join('')}<th class="s1">Tr</th><th class="s1">% tổng CT</th><th class="s1">Tr</th><th class="s1">% Mức 1</th><th class="s1">Số KH</th><th class="s1">%</th><th class="s1">Đạt NV1</th><th class="s1">Đạt NV2</th><th class="s1">Đạt thưởng</th></tr>`;
- const inner=`<div class="sec"><b>★</b>HỘI VIÊN · QUẦY, DOANH SỐ NỀN MỨC 1, THỰC HIỆN & THƯỞNG THEO ĐDKD</div>${cards}<div class="tools"><button class="btn" data-hv-all="1">Mở hết ĐDKD</button><button class="btn" data-hv-all="0">Thu gọn</button></div><div class="wrap"><table class="fxt"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="note">Bấm vào tên ĐDKD để xem từng KH hội viên. DS nền Mức 1 = 95% chỉ tiêu nền của KH (cột “% tổng CT” = Σ DS nền Mức 1 ÷ chỉ tiêu doanh số tháng của ĐDKD). Thực hiện = doanh số total Masan của KH trong tháng. Đạt NV1 = DS ≥ Mức 1; Đạt NV2 = đạt nhãn trọng điểm; Đạt thưởng = đạt cả hai và có thưởng theo file Tracking. Nhóm: VIP Đại sứ (BRAND_VIPDAISU), VIP3, VIP5, VIP Sỉ, Lẻ theo Type KH.</div>`;
- return wrap===false?inner:`<div class="fxhv">${inner}</div>`}
+  const bt=(k,t,n)=>`<button class="hvp-pill ${f===k?'on':''}" data-hv-gf="${k}" data-rep="${esc2(r.name)}">${t} (${n})</button>`;
+  const a=agg(F);
+  return `<tr><td colspan="17" style="padding:0;background:#fff"><div class="hvp-det"><div class="hd"><h4>📋 ${esc2(r.name)} · chi tiết ${L.length} quầy hội viên</h4><div class="pills">${bt('all','Tất cả',L.length)}${HVG.map(x=>bt(x[0],x[1],L.filter(h=>hvGrp(h)===x[0]).length)).join('')}</div></div>
+  <div class="hvp-sum"><div>Đang xem<b>${F.length} quầy</b></div><div>Chỉ tiêu nền Mức 1<b>${f1(a.m1)} Tr</b></div><div>Thực hiện<b>${f1(a.th)} Tr</b></div><div>% chỉ tiêu nền<b>${pc(a.th/a.m1)}</b></div><div>Đã mua<b>${a.mua}/${a.n}</b></div><div>Đạt thưởng<b>${a.dat}</b></div></div>
+  <div class="hvp-wrap" style="max-height:420px"><table class="hvp-d"><thead><tr><th class="l">Quầy hội viên</th><th>Nhóm</th><th>Chỉ tiêu nền Mức 1 (đ)</th><th>Thực hiện (đ)</th><th>% chỉ tiêu nền</th><th>NV1</th><th>NV2</th><th>Kết quả</th><th>Thưởng dự kiến (đ)</th></tr></thead><tbody>${F.map(h=>{const m1=h.ct*M1,p=h.th/m1;return `<tr><td class="l"><b>${esc2(h.n)}</b> <small>${esc2(h.c)}</small></td><td><span class="hvp-g ${hvGrp(h)}">${lab[hvGrp(h)]}</span></td><td>${N0(m1)}</td><td><b>${h.th>0?N0(h.th):'–'}</b></td><td>${h.th>0?pbar(p):'–'}</td><td>${h.nv1>0?'<span class="hvp-n ok">Đạt</span>':'<span class="hvp-n no">Chưa</span>'}</td><td>${h.nv2f>0?'<span class="hvp-n ok">Đạt</span>':'<span class="hvp-n no">Chưa</span>'}</td><td>${h.dat>0?'<span class="hvp-n ok">'+esc2(h.kq)+'</span>':'<span class="hvp-n no">Chưa đạt</span>'}</td><td>${h.thuong>0?'<b style="color:#0f7a45">'+N0(h.thuong)+'</b>':'–'}</td></tr>`}).join('')||'<tr><td colspan="9">Không có quầy phù hợp</td></tr>'}</tbody></table></div></div></td></tr>`};
+ const row=(r,L,i)=>{const a=agg(L),o=FXH.open.has(r.name);return `<tr data-hv-r="${esc2(r.name)}"><td class="nm"><span class="rk">${i+1}</span><span class="ar">${o?'▾':'▸'}</span>${esc2(r.name)}</td><td class="big">${a.n}</td>${HVG.map(x=>`<td>${gchip(x[0],a.g[x[0]])}</td>`).join('')}<td class="dvd big">${f1(a.m1)}</td><td>${pc(a.m1/r.ct)}</td><td class="dvd big">${f1(a.th)}</td><td>${pbar(a.th/a.m1)}</td><td class="dvd"><span class="hvp-n ${a.mua?'bl':'no'}">${a.mua}</span></td><td>${pc(a.mua/a.n)}</td><td class="dvd"><span class="hvp-n ${a.nv1?'ok':'no'}">${a.nv1}</span></td><td><span class="hvp-n ${a.nv2?'ok':'no'}">${a.nv2}</span></td><td><span class="hvp-n ${a.dat?'or':'no'}">${a.dat}</span></td></tr>`+(o?detail(r,L):'')};
+ const order=R.map((r,i)=>[r,H.filter(h=>h.rep===r.name)]).sort((x,y)=>agg(y[1]).th/(agg(y[1]).m1||1)-agg(x[1]).th/(agg(x[1]).m1||1));
+ let body=order.map((x,i)=>row(x[0],x[1],i)).join('');
+ body+=dkr(`<tr class="tot"><td class="nm">TỔNG TEAM</td><td>${T.n}</td>${HVG.map(x=>`<td><span class="hvp-g">${T.g[x[0]]}</span></td>`).join('')}<td class="dvd">${f1(T.m1)}</td><td>${pc(T.m1/ctAll)}</td><td class="dvd">${f1(T.th)}</td><td>${pbar(T.th/T.m1)}</td><td class="dvd"><span class="hvp-n">${T.mua}</span></td><td>${pc(T.mua/T.n)}</td><td class="dvd"><span class="hvp-n">${T.nv1}</span></td><td><span class="hvp-n">${T.nv2}</span></td><td><span class="hvp-n">${T.dat}</span></td></tr>`);
+ const head=`<tr><th class="a0" rowspan="2">ĐDKD<br><small style="font-weight:600;opacity:.75">xếp theo % thực hiện</small></th><th class="a1" colspan="6">SỐ QUẦY HỘI VIÊN THEO NHÓM</th><th class="a2 dvd" colspan="2">DOANH SỐ NỀN MỨC 1</th><th class="a3 dvd" colspan="2">THỰC HIỆN DOANH SỐ</th><th class="a1 dvd" colspan="2">KH ĐÃ MUA</th><th class="a4 dvd" colspan="3">KẾT QUẢ CHƯƠNG TRÌNH</th></tr><tr><th class="a1">Tổng</th>${HVG.map(x=>`<th class="a1">${x[1]}</th>`).join('')}<th class="a2">Chỉ tiêu nền</th><th class="a2">% tổng CT</th><th class="a3 dvd">Thực hiện</th><th class="a3">% Mức 1</th><th class="a1 dvd">Số KH</th><th class="a1">% HV</th><th class="a4 dvd">Đạt NV1</th><th class="a4">Đạt NV2</th><th class="a4">Đạt thưởng</th></tr>`;
+ const inner=`<div class="hvp-hero"><div class="ic">🏅</div><div class="tx"><small>CHƯƠNG TRÌNH HỘI VIÊN · THÁNG ${(D.meta&&D.meta.monthNumber)||''}</small><h3>Hội viên: Quầy, DS nền Mức 1, Thực hiện & Thưởng theo ĐDKD</h3><p>Bấm vào tên ĐDKD để khoan sâu xuống từng KH hội viên · cập nhật đến ${((D.meta&&D.meta.updated)||'').slice(0,5)}</p></div><div class="acts"><button data-hv-all="1">Mở hết ĐDKD</button><button data-hv-all="0">Thu gọn</button></div></div><div class="hvp-body">${cards}${legend}<div class="hvp-wrap"><table class="hvp-t"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="hvp-note"><b>Cách đọc:</b> <b>Chỉ tiêu nền</b> = 95% chỉ tiêu nền của KH (Mức 1); cột <b>% tổng CT</b> = Σ chỉ tiêu nền ÷ chỉ tiêu doanh số tháng của ĐDKD. <b>Thực hiện</b> = doanh số total Masan của KH trong tháng; <b>% Mức 1</b> = Thực hiện ÷ Chỉ tiêu nền. <b>Đạt NV1</b> = DS ≥ Mức 1; <b>Đạt NV2</b> = đạt nhãn trọng điểm; <b>Đạt thưởng</b> = đạt cả hai và có thưởng theo file Tracking.</div></div>`;
+ return wrap===false?inner:`<div class="fxhv hvp">${inner}</div>`}
 function fxCbo(wrap){
- const D=window.T11_DATA;if(!D.cev)return '';fxCss();
+ const D=window.T11_DATA;if(!D.cev)return '';hvpCss();
  const R=fxhvReps(),nm=new Set(R.map(r=>r.name)),E=D.cev.filter(e=>e.g==='off'&&nm.has(e.rep)),CB=(window.T12_CBL&&D.meta&&D.meta.monthNumber!==11&&(D.meta.month==='2026-12'))?window.T12_CBL.filter(x=>nm.has(x[3])):[];
- const f1=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2}),pc=v=>isFinite(v)?(v*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'–';
+ const f1=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2}),pc=pcv;
  const cm=D.meta.combo&&D.meta.combo.off||{};
  const byRep=r=>{const e=E.filter(x=>x.rep===r.name),ks=[...new Set(e.map(x=>x.c))],ap=CB.filter(x=>x[3]===r.name);return {e,ks,ap,mua:ks.length,suat:e.reduce((s,x)=>s+(x.q||0),0),ds:e.reduce((s,x)=>s+(x.v||0),0)}};
- const A=R.map(r=>[r,byRep(r)]),sum=f=>A.reduce((s,x)=>s+f(x[1]),0);
- const T={ap:sum(x=>x.ap.length),mua:sum(x=>x.mua),suat:sum(x=>x.suat),ds:sum(x=>x.ds)};
- const card=(c,t,b,s)=>`<div class="kc ${c}"><small>${t}</small><b>${b}</b><span>${s}</span></div>`;
- const cards=`<div class="cards">${card('c4','KH đã mua Combo OFF',T.mua+' KH','Danh sách COMBO ÁP DỤNG (chưa tham gia): '+T.ap+' KH')}${card('','Số suất mua',T.suat+' suất','DS hàng trong combo '+f1(T.ds)+' Tr')}${card('c2','Điều kiện Combo OFF',(cm.bill||0).toLocaleString('vi-VN')+' đ','Bill total Masan (trừ NET & Bia) · tối thiểu '+(cm.brand||0).toLocaleString('vi-VN')+' đ từ 4 nhãn trọng điểm')}</div>`;
+ const A=R.map(r=>[r,byRep(r)]).sort((x,y)=>y[1].suat-x[1].suat),sum=f=>A.reduce((s,x)=>s+f(x[1]),0);
+ const ctAll=R.reduce((s,r)=>s+(r.ct||0),0);const T={ap:sum(x=>x.ap.length),mua:sum(x=>x.mua),suat:sum(x=>x.suat),ds:sum(x=>x.ds)};
+ const cards=`<div class="hvp-k">${kcard('#2347c9','KH đã mua Combo OFF',T.mua,'KH','Danh sách COMBO áp dụng (chưa tham gia): <b>'+T.ap+'</b> KH')}${kcard('#d97a00','Số suất mua',T.suat,'suất','DS hàng trong combo <b>'+f1(T.ds)+' Tr</b> = <b>'+(ctAll?pcv(T.ds/ctAll):'–')+'</b> chỉ tiêu tổng · TB '+(T.mua?(T.suat/T.mua).toLocaleString('vi-VN',{maximumFractionDigits:1}):'–')+' suất/KH')}${kcard('#16995f','Điều kiện Combo OFF',(cm.bill||0).toLocaleString('vi-VN'),'đ','Bill total Masan (trừ NET &amp; Bia) · tối thiểu '+(cm.brand||0).toLocaleString('vi-VN')+' đ từ 4 nhãn trọng điểm')}</div>`;
  const detail=(r,x)=>{const f=FXH.cf[r.name]||'all',mp={};x.e.forEach(e=>{const o=mp[e.c]||(mp[e.c]={c:e.c,q:0,v:0,d:[]});o.q+=e.q||0;o.v+=e.v||0;o.d.push(e.d.slice(8)+'/'+e.d.slice(5,7))});
   const L=[];x.ap.forEach(a=>{const o=mp[a[0]];L.push({c:a[0],n:a[1],fr:a[2],mua:!!o,q:o?o.q:0,v:o?o.v:0,d:o?o.d.join(', '):''});delete mp[a[0]]});
   Object.values(mp).forEach(o=>{const cu=(D.cust||[]).find(c=>String(c.c)===String(o.c));L.push({c:o.c,n:cu?cu.n:o.c,fr:cu?cu.freq:'',mua:true,q:o.q,v:o.v,d:o.d.join(', '),out:true})});
   const F=L.filter(a=>f==='all'?true:f==='mua'?a.mua:!a.mua).sort((a,b)=>(b.mua-a.mua)||b.q-a.q||String(a.n).localeCompare(String(b.n)));
-  const bt=(k,t,n)=>`<button class="btn ${f===k?'on':''}" data-cb-gf="${k}" data-rep="${esc2(r.name)}">${t} (${n})</button>`;
-  return `<tr><td colspan="8" style="padding:0"><div class="det"><div class="tools"><b class="lb">${esc2(r.name)} · ${L.length} KH</b>${bt('all','Tất cả',L.length)}${bt('mua','Đã mua Combo',L.filter(a=>a.mua).length)}${bt('no','Chưa mua',L.filter(a=>!a.mua).length)}</div><div class="wrap"><table class="bt"><thead><tr><th class="g5" style="text-align:left">Quầy</th><th class="g5">Tần suất</th><th class="g5">Trạng thái</th><th class="g5">Số suất</th><th class="g5">DS hàng combo (đ)</th><th class="g5">Ngày mua</th></tr></thead><tbody>${F.map(a=>`<tr><td class="nm" style="text-align:left">${esc2(a.n)} <small style="color:#6a7596">${esc2(a.c)}</small>${a.out?' <small style="color:#b45309">· ngoài danh sách</small>':''}</td><td>${esc2(a.fr||'')}</td><td>${a.mua?'<span class="fxp g0">Đã mua</span>':'<span class="fxp gx">Chưa mua</span>'}</td><td>${a.q||'–'}</td><td>${a.v>0?N0(a.v):'–'}</td><td>${esc2(a.d)||'–'}</td></tr>`).join('')||'<tr><td colspan="6">Không có KH phù hợp</td></tr>'}</tbody></table></div></div></td></tr>`};
- const row=(r,x)=>{const o=FXH.co.has(r.name);return `<tr data-cb-r="${esc2(r.name)}" style="cursor:pointer"><td class="nm">${o?'▾':'▸'} ${esc2(r.name)}</td><td>${x.ap.length||'–'}</td><td><b>${x.mua}</b></td><td><b>${x.suat}</b></td><td>${f1(x.ds)}</td><td>${x.mua?(x.suat/x.mua).toLocaleString('vi-VN',{maximumFractionDigits:1}):'–'}</td></tr>`+(o?detail(r,x):'')};
- const body=A.map(x=>row(x[0],x[1])).join('')+`<tr class="tot"><td class="nm">TỔNG TEAM</td><td><b>${T.ap}</b></td><td><b>${T.mua}</b></td><td><b>${T.suat}</b></td><td><b>${f1(T.ds)}</b></td><td>${T.mua?(T.suat/T.mua).toLocaleString('vi-VN',{maximumFractionDigits:1}):'–'}</td></tr>`;
- const head=`<tr><th class="nm g5" style="min-width:170px">ĐDKD</th><th class="g3">KH trong danh sách COMBO áp dụng</th><th class="g1">KH đã mua Combo</th><th class="g2">Số suất mua</th><th class="g2">DS hàng combo (Tr)</th><th class="g3">Suất / KH</th></tr>`;
- const inner=`<div class="sec"><b>★</b>COMBO OFF · KH ĐÃ MUA & SỐ SUẤT THEO ĐDKD</div>${cards}<div class="tools"><button class="btn" data-cb-all="1">Mở hết ĐDKD</button><button class="btn" data-cb-all="0">Thu gọn</button></div><div class="wrap"><table class="fxt"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="note">Bấm vào tên ĐDKD để xem từng KH: đã/chưa mua Combo, số suất, ngày mua. Combo OFF = đơn có hàng tặng combo khi bill total Masan (trừ NET &amp; Bia) đạt mức tối thiểu và có từ 4 nhãn trọng điểm theo tham số tháng. “KH trong danh sách COMBO” lấy từ sheet COMBO ÁP DỤNG; KH mua ngoài danh sách vẫn được tính vào số KH đã mua và đánh dấu riêng.</div>`;
- return wrap===false?inner:`<div class="fxcb">${inner}</div>`}
+  const bt=(k,t,n)=>`<button class="hvp-pill ${f===k?'on':''}" data-cb-gf="${k}" data-rep="${esc2(r.name)}">${t} (${n})</button>`;
+  return `<tr><td colspan="9" style="padding:0;background:#fff"><div class="hvp-det"><div class="hd"><h4>📋 ${esc2(r.name)} · chi tiết ${L.length} KH</h4><div class="pills">${bt('all','Tất cả',L.length)}${bt('mua','Đã mua Combo',L.filter(a=>a.mua).length)}${bt('no','Chưa mua',L.filter(a=>!a.mua).length)}</div></div><div class="hvp-wrap" style="max-height:420px"><table class="hvp-d"><thead><tr><th class="l">Quầy</th><th>Tần suất</th><th>Trạng thái</th><th>Số suất</th><th>DS hàng combo (đ)</th><th>% CT tổng ĐDKD</th><th>Ngày mua</th></tr></thead><tbody>${F.map(a=>`<tr><td class="l"><b>${esc2(a.n)}</b> <small>${esc2(a.c)}</small>${a.out?' <span class="hvp-n or" style="min-width:0;padding:1px 7px;font-size:11px">ngoài danh sách</span>':''}</td><td>${esc2(a.fr||'')}</td><td>${a.mua?'<span class="hvp-n ok">Đã mua</span>':'<span class="hvp-n no">Chưa mua</span>'}</td><td><b>${a.q||'–'}</b></td><td>${a.v>0?N0(a.v):'–'}</td><td>${a.v>0&&r.ct?pc(a.v/r.ct):'–'}</td><td>${esc2(a.d)||'–'}</td></tr>`).join('')||'<tr><td colspan="7">Không có KH phù hợp</td></tr>'}</tbody></table></div></div></td></tr>`};
+ const mx=Math.max(1,...A.map(x=>x[1].suat));
+ const row=(r,x,i)=>{const o=FXH.co.has(r.name);return `<tr data-cb-r="${esc2(r.name)}"><td class="nm"><span class="rk">${i+1}</span><span class="ar">${o?'▾':'▸'}</span>${esc2(r.name)}</td><td>${x.ap.length||'–'}</td><td><span class="hvp-n ${x.mua?'bl':'no'}">${x.mua}</span></td><td class="dvd"><div class="hvp-pb m"><i style="width:${(x.suat/mx*100).toFixed(1)}%"></i><b>${x.suat}</b></div></td><td class="big">${f1(x.ds)}</td><td>${x.mua?(x.suat/x.mua).toLocaleString('vi-VN',{maximumFractionDigits:1}):'–'}</td><td class="dvd">${r.ct?f1(r.ct):'–'}</td><td>${r.ct?`<div class="hvp-pb m"><i style="width:${Math.min(100,x.ds/r.ct*100*8).toFixed(1)}%"></i><b>${pc(x.ds/r.ct)}</b></div>`:'–'}</td></tr>`+(o?detail(r,x):'')};
+ const body=A.map((x,i)=>row(x[0],x[1],i)).join('')+dkr(`<tr class="tot"><td class="nm">TỔNG TEAM</td><td>${T.ap}</td><td><span class="hvp-n">${T.mua}</span></td><td class="dvd">${T.suat}</td><td>${f1(T.ds)}</td><td>${T.mua?(T.suat/T.mua).toLocaleString('vi-VN',{maximumFractionDigits:1}):'–'}</td><td class="dvd">${f1(ctAll)}</td><td>${ctAll?pc(T.ds/ctAll):'–'}</td></tr>`);
+ const head=`<tr><th class="a0" rowspan="2">ĐDKD<br><small style="font-weight:600;opacity:.75">xếp theo số suất</small></th><th class="a2" colspan="1">DANH SÁCH ÁP DỤNG</th><th class="a1" colspan="1">KH ĐÃ MUA</th><th class="a4 dvd" colspan="3">SỐ SUẤT MUA</th><th class="a3 dvd" colspan="2">ĐÓNG GÓP CHỈ TIÊU TỔNG</th></tr><tr><th class="a2">KH trong danh sách</th><th class="a1">KH đã mua Combo</th><th class="a4 dvd">Số suất mua</th><th class="a4">DS hàng combo (Tr)</th><th class="a4">Suất / KH</th><th class="a3 dvd">Chỉ tiêu tháng (Tr)</th><th class="a3">% DS combo / CT</th></tr>`;
+ const inner=`<div class="hvp-hero" style="background:linear-gradient(105deg,#4a1a73 0%,#c2185b 62%,#e05a00 130%)"><div class="ic">🎁</div><div class="tx"><small>COMBO OFF · THÁNG ${(D.meta&&D.meta.monthNumber)||''}</small><h3>Combo OFF: KH đã mua & số suất theo ĐDKD</h3><p>Bấm vào tên ĐDKD để xem từng KH đã/chưa mua Combo, số suất và ngày mua · cập nhật đến ${((D.meta&&D.meta.updated)||'').slice(0,5)}</p></div><div class="acts"><button data-cb-all="1">Mở hết ĐDKD</button><button data-cb-all="0">Thu gọn</button></div></div><div class="hvp-body">${cards}<div class="hvp-wrap"><table class="hvp-t" style="min-width:760px"><thead>${head}</thead><tbody>${body}</tbody></table></div><div class="hvp-note"><b>Cách đọc:</b> Combo OFF = đơn có hàng tặng combo khi bill total Masan (trừ NET &amp; Bia) đạt mức tối thiểu và có từ 4 nhãn trọng điểm theo tham số tháng. <b>% DS combo / CT</b> = DS hàng trong combo ÷ chỉ tiêu doanh số tháng của ĐDKD (đóng góp vào chỉ tiêu tổng). <b>KH trong danh sách</b> lấy từ sheet COMBO ÁP DỤNG; KH mua ngoài danh sách vẫn được tính vào KH đã mua và đánh dấu <b>ngoài danh sách</b>.</div></div>`;
+ return wrap===false?inner:`<div class="fxcb hvp">${inner}</div>`}
 if(!window.__fxhvClick){window.__fxhvClick=1;document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.fxhv,.fxcb');if(!w)return;const t=e.target;let x,ch=false,cb=w.classList.contains('fxcb');
  if(x=t.closest('[data-hv-gf]')){FXH.g[x.dataset.rep]=x.dataset.hvGf;ch=true}
  else if(x=t.closest('[data-cb-gf]')){FXH.cf[x.dataset.rep]=x.dataset.cbGf;ch=true}
