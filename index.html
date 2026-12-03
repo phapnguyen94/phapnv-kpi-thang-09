@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612031447";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612031449";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -2048,7 +2048,12 @@ html body.theme-original.design-108:not([data-view=overview]) .welcome.welcome-v
 .sun-sub td{background:rgba(255,106,0,.05)}.sun-sub-name{padding-left:28px!important}.sun-toggle{text-decoration:none;font-weight:700;color:inherit}.sun-toggle:hover{color:#ef5c06}
 .bd-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bd-seg{border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font:600 12.5px Manrope,system-ui,sans-serif;cursor:pointer;color:inherit}.bd-seg.on{background:#ef5c06;color:#fff;border-color:#ef5c06}.bd-hot{color:#c0160c}.bd-soon{color:#d97706}.bd-none{color:#999}
 html body.theme-original.design-108:not([data-view=overview]) .welcome.welcome-v108,html body:not([data-view=overview]) .ss-scope-controls,html body:not([data-view=overview]) .export-dashboard-bar{display:none!important}</style>
-</head>
+<style id="fx-namefix">
+#content table td.nm .name-link,#content table td.nm .rep-link{display:inline-flex!important;flex-wrap:wrap;align-items:center;max-width:100%;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+#content table td.nm .name-link>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-width:0;flex:0 1 auto}
+#content table td.nm .name-link .view360-mark{flex:0 0 auto;font-size:9px;padding:1px 4px}
+#content table td.nm.stk-n,#content table.fund td.nm{min-width:210px;max-width:260px!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+</style></head>
 <body class="theme-original design-108">
   <div class="app-shell">
     <aside class="sidebar"><i class="bup-bg" aria-hidden="true"></i>
