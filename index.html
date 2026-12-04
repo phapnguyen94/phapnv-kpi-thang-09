@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612040151";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612040230";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -2049,11 +2049,11 @@ html body.theme-original.design-108:not([data-view=overview]) .welcome.welcome-v
 .bd-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bd-seg{border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font:600 12.5px Manrope,system-ui,sans-serif;cursor:pointer;color:inherit}.bd-seg.on{background:#ef5c06;color:#fff;border-color:#ef5c06}.bd-hot{color:#c0160c}.bd-soon{color:#d97706}.bd-none{color:#999}
 html body.theme-original.design-108:not([data-view=overview]) .welcome.welcome-v108,html body:not([data-view=overview]) .ss-scope-controls,html body:not([data-view=overview]) .export-dashboard-bar{display:none!important}</style>
 <style id="fx-namefix">
-#content table td.nm .name-link,#content table td.nm .rep-link{display:inline-flex!important;flex-wrap:wrap;align-items:center;max-width:100%;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
-#content table td.nm .name-link>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-width:0;flex:0 1 auto}
+#content table td.nm .name-link,#content table td.nm .rep-link{display:inline-flex!important;flex-wrap:nowrap;align-items:center;max-width:100%;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+#content table td.nm .name-link>span{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;min-width:0;flex:0 1 auto}
 #content table td.nm .name-link .view360-mark{flex:0 0 auto;font-size:9px;padding:1px 4px}
-#content td.nm .tb{display:block!important;width:max-content;max-width:100%;margin:3px 0 0 0!important}
-#content table td.nm.stk-n,#content table.fund td.nm{min-width:210px;max-width:260px!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+#content td.nm .tb{display:inline-block!important;margin:0 0 0 4px!important;padding:0!important;background:none!important;border:0!important;font-size:14px!important;line-height:1;vertical-align:middle}
+#content table td.nm.stk-n,#content table.fund td.nm{min-width:250px;max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 </style></head>
 <body class="theme-original design-108">
   <div class="app-shell">
@@ -3573,7 +3573,7 @@ function v11Badges(rows,prog){
  const top=new Set(kk.slice(0,3).map(x=>x.n)),bot=new Set(kk.slice(-3).map(x=>x.n));
  document.querySelectorAll('#v11 tr.rep td.nm').forEach(td=>{if(td.querySelector('.tb'))return;const t=td.textContent.replace(/360°/,'').trim();
   const nm=kk.find(x=>t.startsWith(x.n));if(!nm)return;
-  if(top.has(nm.n))td.insertAdjacentHTML('beforeend','<span class="tb t">🏆 Top 3</span>');else if(bot.has(nm.n))td.insertAdjacentHTML('beforeend','<span class="tb w">⚠️ Bottom 3</span>')})}
+  if(top.has(nm.n))td.insertAdjacentHTML('beforeend','<span class="tb t" title="Top 3 % thực hiện">🏆</span>');else if(bot.has(nm.n))td.insertAdjacentHTML('beforeend','<span class="tb w" title="Bottom 3 % thực hiện">⚠️</span>')})}
 /* ============ BONUS ĐDKD T11 (mẫu 4 mục) ============ */
 V11.bn={open:true};
 const BNC={mi:'#2e9e6b',cb:'#e8650f',hm:'#2b8fb0',tp:'#cf2a78',a:'#2563EB',b:'#a85a00',c:'#b8226b',t:'#1E3A8A'};
