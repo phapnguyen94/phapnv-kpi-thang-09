@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612090740";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612090900";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -6334,6 +6334,33 @@ H.innerHTML='<div id="lt"><h2>Lịch Tết – KH Permanent</h2><div class="sb">
 +'<div class="tb"><table><thead><tr><th class="h0" rowspan="2">Team / ĐDKD<small>Bấm ĐDKD để xem danh sách KH</small></th><th class="hr" colspan="6">Tặng lịch Tết · đơn ≥1.000.000 đ trước CK (trừ Meat, Bia, HPC) · từ 08/12</th></tr><tr><th class="hs">KH được tặng<small>(KH mở: Thứ viếng thăm)</small></th><th class="hs">KH đạt<small>(đã trả lịch · KH mở: Nhóm KH)</small></th><th class="hs">% đạt<small>(KH mở: DS 3M, Tr)</small></th><th class="hs">Có mua<small>chưa đủ</small></th><th class="hs">Chưa có<small>đơn</small></th><th class="hs">DS trước CK<small>triệu · từ 08/12</small></th></tr></thead><tbody>'+body+'</tbody></table></div>'
 +'<div class="nt"><b>Cách xét:</b> KH đạt = có ít nhất 1 đơn từ 08/12 với giá trị <b>trước CK</b> ≥ 1.000.000 đ (không tính ngành Meat, Bia, HPC và hàng KM, không tính đơn hủy) – lấy từ sheet DT Onetech (Tracking KPI). <b>Đã trả lịch</b> = KH có dòng hàng KM “Lịch đại Tết 2027” trong DT Onetech (không tính đơn hủy), ghi kèm ngày, mã đơn và tình trạng đơn; tối đa 1 cuốn/KH. Có mua chưa đủ = có đơn từ 08/12 nhưng chưa đơn nào ≥ 1 triệu. Khi mở ĐDKD, mỗi dòng KH gồm: tên, mã, địa chỉ, phường · Thứ viếng thăm · Nhóm KH (Type MCP) · DS 3 tháng (Tr) · trạng thái · DS từ 08/12 · tình trạng trả lịch. Danh sách KH lấy từ file DSKH tặng lịch Tết, đối chiếu MCP T12.</div></div>';
 H.onclick=function(e){var t=e.target,x;if(x=t.closest('[data-ltt]')){G.team=x.dataset.ltt;renderLt()}else if(x=t.closest('[data-ltall]')){var v=x.dataset.ltall==='1';G.openT={SP:true,SD:true};document.querySelectorAll('#lt tr.rep').forEach(function(r){G.open[r.dataset.lt]=v});renderLt()}else if(x=t.closest('tr[data-lt]')){var k=x.dataset.lt;if(k.charAt(0)==='T'&&k.indexOf('|')<0){G.openT[k.slice(1)]=!G.openT[k.slice(1)]}else G.open[k]=!G.open[k];renderLt()}}}})();
+</script>
+<script id="grp-nav">(function(){
+var G=[
+ {h:'overview',n:'TỔNG QUAN',v:[['overview','Tổng quan'],['monthly','CT–TH theo tháng'],['growth','Tăng doanh số']]},
+ {h:'mtn',n:'MỤC TIÊU NGÀY',v:[['mtn','Mục tiêu ngày'],['rv','Báo cáo ngày'],['vt','Báo cáo viếng thăm']]},
+ {h:'fx',n:'TRACKING & HỘI VIÊN',v:[['fx','Tracking 4 Focus'],['combo','Combo'],['mbs','Hội viên'],['birthday','Sinh nhật']]},
+ {h:'plan',n:'KPIs & THƯỞNG',v:[['plan','Plan tháng 12'],['bonus','Bonus ĐDKD'],['salary','KPI lương']]},
+ {h:'aso',n:'DOANH SỐ & ASO',v:[['aso','Doanh số & ASO']]},
+ {h:'mcp',n:'MCP',v:[['mcp','MCP']]},
+ {h:'display',n:'TRƯNG BÀY',v:[['display','Trưng bày']]},
+ {h:'game',n:'QUAY GAME ỚT CHINSU',v:[['game','Quay game ớt Chinsu']]},
+ {h:'lt',n:'LỊCH TẾT KH PERMANENT',v:[['lt','Lịch Tết KH Permanent']]}
+];
+var nav=document.getElementById('nav');if(!nav)return;
+var by={};[].forEach.call(nav.querySelectorAll('.nav-item'),function(b){by[b.dataset.view]=b});
+var st=document.createElement('style');st.textContent='#nav .nav-item.gsub{display:none!important}.grp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}.grp-tabs button{border:1px solid #d9cfc8;background:#fff;color:#3d3834;border-radius:999px;padding:8px 15px 8px 8px;font:700 13px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.grp-tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ece4de;display:grid;place-items:center;font-size:12px;font-weight:800}.grp-tabs button.on{background:#ef5c06;border-color:#ef5c06;color:#fff}.grp-tabs button.on i{background:rgba(255,255,255,.28)}';document.head.appendChild(st);
+G.forEach(function(g){var h=by[g.h];if(!h)return;nav.appendChild(h);
+ var t=h.lastChild;if(t&&t.nodeType===3)t.nodeValue=g.n;else h.appendChild(document.createTextNode(g.n));
+ h.dataset.grp=g.h;g.v.forEach(function(x,i){if(i===0)return;var b=by[x[0]];if(b){b.classList.add('gsub');nav.appendChild(b)}})});
+function grpOf(v){for(var i=0;i<G.length;i++)for(var j=0;j<G[i].v.length;j++)if(G[i].v[j][0]===v)return G[i];return null}
+function post(){var v=(typeof state!=='undefined'&&state)?state.view:null,g=grpOf(v);
+ [].forEach.call(nav.querySelectorAll('.nav-item'),function(b){b.classList.toggle('active',!!g&&b.dataset.view===g.h)});
+ var c=document.getElementById('content');if(!g||g.v.length<2||!c)return;var o=c.querySelector('.grp-tabs');if(o)o.remove();
+ var d=document.createElement('div');d.className='grp-tabs';d.innerHTML=g.v.map(function(x,i){return '<button data-gv="'+x[0]+'" class="'+(x[0]===v?'on':'')+'"><i>'+(i+1)+'</i>'+x[1]+'</button>'}).join('');
+ d.onclick=function(e){var b=e.target.closest('[data-gv]');if(!b||b.dataset.gv===state.view)return;var n=by[b.dataset.gv];if(n)n.click()};c.insertBefore(d,c.firstChild)}
+var R=window.render;window.render=function(){var r=R.apply(this,arguments);try{post()}catch(e){}return r};
+try{post()}catch(e){}})();
 </script>
 </body>
 </html>
