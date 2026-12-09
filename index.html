@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612092215";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612092225";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -6348,7 +6348,7 @@ function renderKt(){
  var pc=function(v){return isFinite(v)?(v*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'–'};
  var upd=(window.T12_DATA&&T12_DATA.meta&&T12_DATA.meta.upd)||String(DATA.meta.updated||'').slice(0,5);
  var nm=function(n){return typeof repNameLink==='function'?repNameLink(n):esc(n)};
- var sec=function(num,i,t,body){return '<section class="ovs"><header><u>'+ic(i)+'</u><div><h3>'+t+'</h3></div><b>'+num+'/7</b></header><div class="ovb">'+body+'</div></section>'};
+ var sec=function(num,i,t,body){return '<section class="ovs"><header><u>'+ic(i)+'</u><div><h3>'+t+'</h3></div><b>'+num+'/6</b></header><div class="ovb">'+body+'</div></section>'};
  var hd='background:#1c2f8c!important';
  var defs=data[0]?data[0].items:[];
  /* 1. KPI ĐDKD */
@@ -6397,7 +6397,7 @@ function renderKt(){
  var s6='<div class="ovf bnf"><table class="bn"><thead><tr><th rowspan="2" style="'+hd+';text-align:left">ĐDKD</th>'+['Tháng 10','Tháng 11','Tháng 12 (tạm tính)','Cả quý 4'].map(function(t){return '<th colspan="3" style="background:#e55100">'+t+'</th>'}).join('')+'</tr><tr>'+['CT (Tr)','TH (Tr)','%','CT (Tr)','TH (Tr)','%','CT (Tr)','TH (Tr)','%','CT (Tr)','TH (Tr)','%'].map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>'+q+qt+'</tbody></table></div>';
  /* 7 */
  var s7=(S[4]?S[4].querySelector('.ovb').innerHTML:'')+'<div class="bnote"><p><b>KPI lương:</b> '+defs.map(function(d){return esc(d.label.split('•')[0].trim())+' → '+esc(d.reward||'')}).join(' · ')+'. Dự kiến cuối tháng = thực hiện ÷ tiến độ ngày làm việc ('+pc(DATA.meta.locked?1:paceTarget)+').</p></div>';
- return '<div id="v11"><div class="sec"><b>★</b>KPIs &amp; THƯỞNG ĐDKD · THÁNG 12/2026 · TẠM TÍNH ĐẾN '+upd+' · TEAM SS PHÁP</div>'+sec(1,'target','KPI ĐDKD · CHỈ TIÊU / THỰC HIỆN / CÒN LẠI',s1)+sec(2,'gift','TỔNG QUAN THƯỞNG THÁNG 12',s2)+sec(3,'coin','THƯỞNG THEO TEAM / ĐDKD <small style="font-weight:600;opacity:.8">(đồng · DS Triệu)</small>',s3)+sec(4,'alert','CÒN THIẾU ĐỂ NHẬN THƯỞNG',s4)+sec(5,'flame','TỔNG ĐỘNG VIÊN T11 – T12 · QUAY GAME',s5)+sec(6,'list','THEO DÕI QUÝ 4 · T10 – T11 – T12',s6)+sec(7,'info','CÁCH TÍNH VÀ LƯU Ý',s7)+'</div>';
+ return '<div id="v11"><div class="sec"><b>★</b>KPIs &amp; THƯỞNG ĐDKD · THÁNG 12/2026 · TẠM TÍNH ĐẾN '+upd+' · TEAM SS PHÁP</div>'+sec(1,'target','KPI ĐDKD · CHỈ TIÊU / THỰC HIỆN / CÒN LẠI',s1)+sec(2,'gift','TỔNG QUAN THƯỞNG THÁNG 12',s2)+sec(3,'coin','THƯỞNG THEO TEAM / ĐDKD <small style="font-weight:600;opacity:.8">(đồng · DS Triệu)</small>',s3)+sec(4,'flame','TỔNG ĐỘNG VIÊN T11 – T12 · QUAY GAME',s5)+sec(5,'list','THEO DÕI QUÝ 4 · T10 – T11 – T12',s6)+sec(6,'info','CÁCH TÍNH VÀ LƯU Ý',s7)+'</div>';
 }
 (function(){if(window.__ktev)return;window.__ktev=1;document.addEventListener('click',function(e){var t=e.target,c=document.getElementById('content');if(!c||!c.contains(t)||!c.querySelector('#v11 .ovs')||!/KPIs/.test((c.querySelector('#v11 .sec')||{}).textContent||''))return;var x;
  if(x=t.closest('[data-kt]')){window.__kto.sp=!window.__kto.sp;c.innerHTML=renderKt();e.stopImmediatePropagation();return}
