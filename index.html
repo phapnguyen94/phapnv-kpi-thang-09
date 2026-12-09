@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612091030";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612091050";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.pathname,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -6335,6 +6335,23 @@ H.innerHTML='<div id="lt"><h2>Lịch Tết – KH Permanent</h2><div class="sb">
 H.onclick=function(e){var t=e.target,x;if(x=t.closest('[data-ltt]')){G.team=x.dataset.ltt;renderLt()}else if(x=t.closest('[data-ltall]')){var v=x.dataset.ltall==='1';G.openT={SP:true,SD:true};document.querySelectorAll('#lt tr.rep').forEach(function(r){G.open[r.dataset.lt]=v});renderLt()}else if(x=t.closest('tr[data-lt]')){var k=x.dataset.lt;if(k.charAt(0)==='T'&&k.indexOf('|')<0){G.openT[k.slice(1)]=!G.openT[k.slice(1)]}else G.open[k]=!G.open[k];renderLt()}}}})();
 </script>
 <script id="ov-sub">(function(){var R=render;window.render=function(){var r=R.apply(this,arguments);try{if(typeof state!=='undefined'&&state.view==='overview'){var c=document.getElementById('content');if(c&&!c.querySelector('.ov-sub')){var M=DATA.meta,p=M.workingDays?(M.elapsedDays/M.workingDays*100):0;var d=document.createElement('div');d.className='ov-sub';d.innerHTML='Đơn hàng đến <b>'+String(M.updated||'').slice(0,5)+'</b> · <b>'+(M.elapsedDays||0)+'/'+(M.workingDays||0)+'</b> ngày làm việc · tiến độ <b>'+p.toFixed(1).replace('.',',')+'%</b> · NPP Tâm Hạnh → Team SS Pháp → ĐDKD';c.insertBefore(d,c.firstChild)}}}catch(e){}return r};try{if(state.view==='overview')render()}catch(e){}})();
+</script>
+<script id="grp-nav">(function(){
+var GS=[{h:'mtn',v:[['mtn','Mục tiêu ngày'],['rv','Báo cáo ngày'],['vt','Báo cáo viếng thăm']]},
+ {h:'bonus',n:'KPIs & THƯỞNG',v:[['bonus','Thưởng Bonus ĐDKD'],['salary','KPI lương theo SS']]}];
+var nav=document.getElementById('nav');if(!nav)return;
+var st=document.createElement('style');st.textContent='#nav .nav-item.gsub{display:none!important}.grp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}.grp-tabs button{border:1px solid #d9cfc8;background:#fff;color:#3d3834;border-radius:999px;padding:8px 15px 8px 8px;font:700 13px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.grp-tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ece4de;display:grid;place-items:center;font-size:12px;font-weight:800}.grp-tabs button.on{background:#ef5c06;border-color:#ef5c06;color:#fff}.grp-tabs button.on i{background:rgba(255,255,255,.28)}';document.head.appendChild(st);
+var by={};[].forEach.call(nav.querySelectorAll('.nav-item'),function(b){by[b.dataset.view]=b});
+GS.forEach(function(g){g.v.forEach(function(x,i){if(i>0&&by[x[0]])by[x[0]].classList.add('gsub')});
+ if(g.n&&by[g.h]){var t=by[g.h].lastChild;if(t&&t.nodeType===3)t.nodeValue=g.n}});
+function grpOf(v){for(var i=0;i<GS.length;i++)if(GS[i].v.some(function(x){return x[0]===v}))return GS[i];return null}
+function post(){var v=(typeof state!=='undefined'&&state)?state.view:null,g=grpOf(v);if(!g)return;
+ by[g.h].classList.add('active');g.v.forEach(function(x,i){if(i>0&&by[x[0]])by[x[0]].classList.remove('active')});
+ var c=document.getElementById('content');if(!c)return;var o=c.querySelector('.grp-tabs');if(o)o.remove();
+ var d=document.createElement('div');d.className='grp-tabs';d.innerHTML=g.v.map(function(x,i){return '<button data-gv="'+x[0]+'" class="'+(x[0]===v?'on':'')+'"><i>'+(i+1)+'</i>'+x[1]+'</button>'}).join('');
+ d.onclick=function(e){var b=e.target.closest('[data-gv]');if(!b||b.dataset.gv===state.view)return;var n=by[b.dataset.gv];if(n)n.click()};c.insertBefore(d,c.firstChild)}
+var R=window.render;window.render=function(){var r=R.apply(this,arguments);try{post()}catch(e){}return r};
+try{post()}catch(e){}})();
 </script>
 </body>
 </html>
