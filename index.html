@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612102118";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612102121";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -6635,10 +6635,25 @@ body.dl-on .export-dashboard-bar{margin-bottom:12px}
 body.dl-on .dl-p{display:inline-block;min-width:54px;padding:3px 10px;border-radius:99px;font-weight:800;font-size:12px;line-height:1.4}
 body.dl-on .dl-p.g{background:#dcfce7;color:#166534}body.dl-on .dl-p.a{background:#fef3c7;color:#92400e}body.dl-on .dl-p.r{background:#fee2e2;color:#b91c1c}
 
+body.dl-on[data-view=overview]{--dl-ic:'🏠'}
+body.dl-on[data-view=mtn]{--dl-ic:'🎯'}
+body.dl-on[data-view=rv]{--dl-ic:'🔁'}
+body.dl-on[data-view=vt]{--dl-ic:'🚶'}
+body.dl-on[data-view=growth]{--dl-ic:'🚀'}
+body.dl-on[data-view=combo]{--dl-ic:'🎁'}
+body.dl-on[data-view=fx]{--dl-ic:'⚔️'}
+body.dl-on[data-view=mbs]{--dl-ic:'👑'}
+body.dl-on[data-view=lt]{--dl-ic:'🧧'}
+body.dl-on[data-view=display]{--dl-ic:'🖼️'}
+body.dl-on[data-view=salary]{--dl-ic:'💰'}
+body.dl-on[data-view=birthday]{--dl-ic:'🎂'}
+body.dl-on[data-view=mtn]{--dl-ic:'🎯'}
+html body.theme-original.dl-on .dl-banner:before{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important}
+
 </style>
 <script id="dl-ui">
 (function(){
- var V={mcp:1,aso:1,monthly:1,bonus:1,game:1,tgt:1,ton:0};
+ var V={overview:1,mtn:1,rv:1,vt:1,bonus:1,monthly:1,growth:1,combo:1,fx:1,mbs:1,game:1,lt:1,display:1,mcp:1,aso:1,salary:1,tgt:1,birthday:1,ton:0};
  var N0=function(v){return Math.round(v).toLocaleString('vi-VN')},P1=function(v){return (v*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%'};
  var chip=function(l,v){return '<span class="dl-chip">'+l+' <b>'+v+'</b></span>'};
  function chips(v){try{
@@ -6647,9 +6662,11 @@ body.dl-on .dl-p.g{background:#dcfce7;color:#166534}body.dl-on .dl-p.a{backgroun
   if(v==='aso'){var a=sum('actual'),t=sum('target');return [chip('Doanh số',N0(a/1e6)+' / '+N0(t/1e6)+' tr ('+P1(t?a/t:0)+')'),chip('ASO',N0(sum('activeActual'))+' / '+N0(sum('activeTarget'))),chip('PC',N0(sum('pcActual'))+' / '+N0(sum('pcTarget')))].concat(base).join('')}
   if(v==='mcp'){var F=((window.T12_DATA&&T12_DATA.fx&&T12_DATA.fx.on)||[]).filter(function(r){return !T12_DATA.fxScope||r.ss===T12_DATA.fxScope}),n=F.reduce(function(s,x){return s+x.n},0),as=F.reduce(function(s,x){return s+x.aso},0);return [chip('MCP ON',N0(n)+' quầy'),chip('ASO ON',N0(as)+' ('+P1(n?as/n:0)+')'),chip('MCP OFF',N0(sum('mcpActiveOff')?sum('mcpActiveOff'):0)+' đã mua')].concat(base).join('')}
   if(v==='monthly'){var mh=document.querySelector('#content .monthly-hero'),mm=mh&&mh.innerText.match(/(\d+[.,]?\d*)\s*%/);return [chip('Giai đoạn','T4 → T12/2026')].concat(mm?[chip('Hiệu suất lũy kế',mm[1]+'%')]:[]).concat(base).join('')}
-  if(v==='bonus'){return base.concat([chip('Tiến độ',((DATA.meta.elapsed||0)+'/'+(DATA.meta.workingDays||27))+' ngày')]).join('')}
+  if(v!=='bonus'&&v!=='aso'&&v!=='mcp'&&v!=='monthly'){return base.concat([chip('Tiến độ',(ELP())+' ngày')]).join('')}
+  if(v==='bonus'){return base.concat([chip('Tiến độ',(ELP())+' ngày')]).join('')}
  }catch(e){return ''}return ''}
 
+ function ELP(){var m=(document.body.innerText.match(/(\d+)\/(\d+)\s*ngày làm việc/)||document.body.innerText.match(/NGÀY\s*(\d+)\/(\d+)/i));return m?m[1]+'/'+m[2]:((DATA.meta&&DATA.meta.elapsed)||9)+'/27'}
  function pills(c){
   c.querySelectorAll('td').forEach(function(td){
    if(td.dataset.dlp||td.children.length>1)return;var t=td.textContent.trim();td.dataset.dlp='1';
@@ -6663,8 +6680,9 @@ body.dl-on .dl-p.g{background:#dcfce7;color:#166534}body.dl-on .dl-p.a{backgroun
   document.body.classList.toggle('dl-on',on);if(!on)return;
   if(v!=='game'&&v!=='tgt')pills(c);
   var si=c.querySelector('.section-intro');
+  if(!si&&v!=='bonus'&&v!=='game'&&v!=='tgt'&&!c.querySelector('.dl-banner')){var pt=document.getElementById('pageTitle'),tt=pt?pt.textContent.trim():'';var h=document.createElement('div');h.className='dl-banner';h.innerHTML='<div><span class="digital-kicker">SALES INTELLIGENCE · TEAM SS PHÁP</span><h2>'+tt.replace(/</g,'&lt;')+'</h2></div><div class="dl-chips">'+chips(v)+'</div>';c.insertBefore(h,c.firstChild)}
   if(si&&v==='mcp'){var fx=c.querySelector('.fxmcp');if(fx&&si.nextElementSibling!==fx){fx.insertAdjacentElement('beforebegin',si)}}
-  if(si&&!si.querySelector('.dl-chips')&&(v==='mcp'||v==='aso'||v==='monthly')){var d=document.createElement('div');d.className='dl-chips';d.innerHTML=chips(v);si.appendChild(d)}
+  if(si&&!si.querySelector('.dl-chips')&&v!=='bonus'&&v!=='game'&&v!=='tgt'){var d=document.createElement('div');d.className='dl-chips';d.innerHTML=chips(v);si.appendChild(d)}
   if(v==='bonus'&&!c.querySelector('.dl-banner')){var h=document.createElement('div');h.className='dl-banner';h.innerHTML='<div><span class="digital-kicker">REWARD & KPI INTELLIGENCE</span><h2>KPIs &amp; Thưởng ĐDKD · Tháng 12/2026</h2><p>Theo dõi chỉ tiêu – thực hiện – còn lại, thưởng theo từng nhóm KPI và tổng thưởng tạm tính của từng ĐDKD.</p></div><div class="dl-chips">'+chips('bonus')+'</div>';var first=c.firstElementChild;var tgtEl=c.querySelector('#v11');(tgtEl||first).insertAdjacentElement('beforebegin',h)}
  }
  var t=null,mo=new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;try{enhance()}catch(e){}},40)});
