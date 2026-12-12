@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612102151";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612102152";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -6784,8 +6784,7 @@ var ITEMS=[
  {k:'xanh',ic:'🟢',n:'Trận Xanh',u:'ASO',dec:0,from:0,how:'Số KH (ASO) mua Coffee đạt MOQ ≥ 4 trong tháng. Mốc tuần = 30% / 60% / 80% / 95% / 100% chỉ tiêu (24% MCP OFF).',src:'Tracking KPI (KPI THÁNG – cột Trận Xanh CT/TH)',desc:function(w){return 'ASO Coffee đạt MOQ ≥ '+P0(PX[w])+' chỉ tiêu'}},
  {k:'vang',ic:'🟡',n:'Trận Vàng',u:'ASO',dec:0,from:0,how:'Số KH (ASO) mua Tea365 lài chanh 450/500ml đạt MOQ trong tháng. Chỉ tiêu 35 ASO/ĐDKD; mốc tuần = 30% / 60% / 80% / 95% / 100%.',src:'Tracking KPI (KPI THÁNG – cột Trận Vàng CT/TH)',desc:function(w){return 'ASO Tea365 lài chanh ≥ '+P0(PX[w])+' chỉ tiêu (35 ASO/ĐDKD)'}},
  {k:'dsm',ic:'🥓',n:'TB Đại sứ Meat (đăng ký mới T12)',u:'suất',dec:0,from:2,how:'Số suất Đại sứ Meat ĐK MỚI trong T12 của ĐDKD (mỗi ĐDKD 2 suất, ĐK trước 15/12). Kệ Meat của KH cũ không tính. Hiện chưa ĐDKD nào đăng ký mới nên tất cả = 0.',src:'Theo xác nhận của Anh (chưa có ĐK mới); đối chiếu sheet TB trên Onetech khi có ĐK',desc:function(w){return 'Mỗi ĐDKD ≥ 2 suất ĐK mới (hạn 15/12)'}},
- {k:'omc',ic:'🍜',n:'TB Ấn tượng Omachi · Đăng ký',u:'suất',dec:0,from:1,how:'Số quầy đã được duyệt đăng ký CT TB Ấn tượng Omachi Tết (cây thùng). Mỗi ĐDKD tối thiểu 5 suất, xong trước 12/12.',src:'Tracking KPI – sheet TB trên Onetech (CT Ấn tượng mì Omachi Tết, trạng thái Đã duyệt đăng ký)',desc:function(w){return 'Mỗi ĐDKD ≥ 5 suất đã đăng ký (hạn 12/12)'}},
- {k:'omp',ic:'📸',n:'TB Ấn tượng Omachi · Có hình',u:'suất',dec:0,from:1,how:'Số quầy Omachi đã đăng ký VÀ đã chụp đăng hình lên Onetech (kể cả chờ duyệt). Mỗi ĐDKD tối thiểu 5 suất có hình, xong trước 12/12.',src:'Tracking KPI – sheet TB trên Onetech (danh sách bộ hình của CT Omachi)',desc:function(w){return 'Mỗi ĐDKD ≥ 5 suất có hình chụp (hạn 12/12)'}},
+ {k:'omc',ic:'🍜',n:'TB Ấn tượng Omachi (cây thùng)',u:'suất',dec:0,from:1,how:'Số quầy đã được duyệt đăng ký CT TB Ấn tượng Omachi Tết (cây thùng). Mỗi ĐDKD đạt ≥ 5 suất là hoàn thành, xong trước 12/12. Dòng nhỏ "có hình" = số quầy đã chụp đăng hình (theo dõi thêm, không chấm đạt).',src:'Tracking KPI – sheet TB trên Onetech (CT Ấn tượng mì Omachi Tết, trạng thái Đã duyệt đăng ký)',desc:function(w){return 'Mỗi ĐDKD ≥ 5 suất đã đăng ký (hạn 12/12)'}},
  {k:'hvds',ic:'👑',n:'Phủ dày HV Đại sứ',u:'KH',dec:0,from:1,how:'KH Hội viên nhóm Đại sứ (BRAND_VIPDAISU) có doanh số ≥ 2 trong 4 nhãn Omachi / Vinacafe / Wake up 247 / Tea365. Mốc: 100% KH Đại sứ của ĐDKD, xong trước 13/12.',src:'Tab Hội viên (doanh số 4 nhãn từng KH)',desc:function(w){return '100% KH HV Đại sứ có PSDS ≥ 2 nhãn'}},
  {k:'hvvip',ic:'💎',n:'Phủ dày HV VIP',u:'KH',dec:0,from:1,how:'KH Hội viên nhóm VIP (BRAND_VIP) có doanh số 4 nhãn ≥ 250K (= 50% mức 500K của chương trình HV). Mốc: 74% KH VIP của ĐDKD, xong trước 13/12.',src:'Tab Hội viên (tổng doanh số 4 nhãn từng KH)',desc:function(w){return '74% KH HV VIP có PSDS (≥ 250K / 4 nhãn)'}},
  {k:'cb',ic:'🎁',n:'KH có đơn Combo OFF',u:'KH',dec:0,from:0,how:'Số KH kênh OFF có đơn mua Combo ÷ danh sách KH áp dụng Combo của ĐDKD. Mốc: W1 5% – W2 40% – W3 80% (W4–W5 file không đặt mốc).',src:'Tab Combo / Tracking KPI (COMBO ÁP DỤNG)',desc:function(w){return PC[w]==null?'File chưa đặt mốc cho tuần này':'KH có đơn Combo ≥ '+P0(PC[w])+' danh sách Combo'}}
@@ -6804,9 +6803,9 @@ function build(){
   var nb=function(h){return [h.ch,h.cs,h.kk,h.nn].filter(function(v){return v>0}).length};
   var dsOk=ds.filter(function(h){return nb(h)>=2}).length,vpOk=vp.filter(function(h){return h.b4>=250000}).length;
   var m={ds:{th:f.th/1e6,ct:f.ct/1e6},xanh:{th:kv.tx[1],ct:kv.tx[0]},vang:{th:kv.tv[1],ct:kv.tv[0]},
-   dsm:{th:xm[0],ct:2},omc:{th:xo[0],ct:5},omp:{th:xo[1],ct:5,sub:'ĐK '+xo[0]},
+   dsm:{th:xm[0],ct:2},omc:{th:xo[0],ct:5,sub:'có hình '+xo[1]},
    hvds:{th:dsOk,ct:ds.length,sub:'/'+ds.length+' KH'},hvvip:{th:vpOk,ct:vp.length,sub:'/'+vp.length+' KH'},cb:{th:Object.keys(mua).length,ct:Object.keys(codes).length}};
-  var mo=function(k,w){var c=m[k].ct;return k==='ds'?c*WK[w].c/27:k==='xanh'||k==='vang'?c*PX[w]:k==='dsm'?2:k==='omc'||k==='omp'?5:k==='hvds'?c:k==='hvvip'?c*.74:PC[w]==null?null:c*PC[w]};
+  var mo=function(k,w){var c=m[k].ct;return k==='ds'?c*WK[w].c/27:k==='xanh'||k==='vang'?c*PX[w]:k==='dsm'?2:k==='omc'?5:k==='hvds'?c:k==='hvvip'?c*.74:PC[w]==null?null:c*PC[w]};
   return {name:f.name,m:m,mo:mo,f:f}})}
 function cell(r,k,w,day){var it=r.m[k],mo=r.mo(k,w),st=wState(w,day);
  if(mo==null)return {c:'na',h:'<span class="tf-na">–</span>',ok:null};
