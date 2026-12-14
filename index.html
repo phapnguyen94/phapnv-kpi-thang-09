@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612102170";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612102171";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -3473,14 +3473,14 @@ function vipGrp(c){return !/Off/.test(c.ch)?'ON':({VIPSI:'VIPSI',VIP3:'VIP3',VIP
 function ovVipDetail(rep){
  const D=window.T11_DATA,sc=D.fxScope||'',prog=DATA.meta.progress||.04,fl=V11.ov.vf||'all';
  const NG={VIPSI:'VIP Sỉ',VIP3:'VIP 3',VIP5:'VIP 5',LE:'Lẻ',ON:'Kênh ON'},COL={VIPSI:'#7a3de0',VIP3:'#2f55d4',VIP5:'#2e9e6b',LE:'#e05a00',ON:'#d6247f'};
- const is12=D.meta&&D.meta.month==='2026-12';const A=D.cust.filter(c=>c.rep===rep&&(!sc||c.team===sc)).map(c=>Object.assign({},c,{g:vipGrp(c),m30:is12?(c.ds||0):c.m30,tgt:is12?0:c.tgt}));
+ const is12=D.meta&&D.meta.month==='2026-12';const A=D.cust.filter(c=>c.rep===rep&&(!sc||c.team===sc)).map(c=>Object.assign({},c,{g:vipGrp(c),m30:is12?(c.ds||0):c.m30,tgt:c.tgt||0}));
  const ord=['VIPSI','VIP3','VIP5','LE','ON'];
  const chips=`<button class="btn ${fl==='all'?'on':''}" data-v-vipf="all">Tất cả (${A.length})</button>`+ord.map(k=>{const n=A.filter(c=>c.g===k).length;return n?`<button class="btn ${fl===k?'on':''}" data-v-vipf="${k}">${NG[k]} (${n})</button>`:''}).join('')+`<button class="btn ${fl==='chua'?'on':''}" data-v-vipf="chua">Chưa mua (${A.filter(c=>!(c.m30>0)).length})</button>`;
  const sm=ord.map(k=>{const Q=A.filter(c=>c.g===k);if(!Q.length)return '';const b=Q.filter(c=>c.m30>0).length,ct=Q.reduce((s,c)=>s+c.tgt,0),th=Q.reduce((s,c)=>s+c.m30,0);return `<span class="vsum" style="border-color:${COL[k]}"><b style="color:${COL[k]}">${NG[k]}</b> ${b}/${Q.length} KH · ${ct?'CT '+M1(ct)+' · ':''}TH ${M1(th)} Tr${ct?' · '+P1(th/ct):''}</span>`}).join('');
  let L=A.filter(c=>fl==='all'?true:fl==='chua'?!(c.m30>0):c.g===fl);
  L.sort((a,b)=>ord.indexOf(a.g)-ord.indexOf(b.g)||b.m30-a.m30);
  const rows=L.map(c=>{const p=c.tgt?c.m30/c.tgt:0;return `<tr><td><span class="vtag" style="background:${COL[c.g]}">${NG[c.g]}</span></td><td class="nm" style="text-align:left">${esc2(c.n)} <small style="color:#6a7596">${esc2(c.c)}</small></td><td style="text-align:left">${esc2(c.ward||'')}</td><td>${esc2(c.visit||'')}</td><td>${M1(c.tgt)}</td><td><b>${M1(c.m30)}</b></td><td>${c.tgt?pillx(p,prog):'–'}</td><td>${c.m30>0?'<span class="pill">Đã mua</span>':'<span class="pill r">Chưa mua</span>'}</td><td style="text-align:left">${(c.dsu&&c.dsu.length)?c.dsu.map(x=>`<span class="vtag" style="background:#0f766e">${esc2(x)}</span>`).join(' '):'<span style="color:#9aa5c4">–</span>'}</td></tr>`}).join('');
- return `<div class="vdet"><div class="tools" style="margin:4px 0">${chips}</div><div class="vsums">${sm}</div><div style="max-height:420px;overflow:auto"><table class="fund vt"><thead><tr><th>Nhóm</th><th style="text-align:left">Khách hàng</th><th style="text-align:left">Phường / xã</th><th>Lịch viếng</th><th>Chỉ tiêu (Tr)</th><th>Thực hiện (Tr)</th><th>% TH</th><th>Trạng thái</th><th style="text-align:left">Đại sứ trưng bày</th></tr></thead><tbody>${rows||'<tr><td colspan="9">Không có KH</td></tr>'}</tbody></table></div></div>`}
+ return `<div class="vdet"><div class="tools" style="margin:4px 0">${chips}</div><div class="vsums">${sm}</div><div style="max-height:420px;overflow:auto"><table class="fund vt"><thead><tr><th>Nhóm</th><th style="text-align:left">Khách hàng</th><th style="text-align:left">Phường / xã</th><th>Lịch viếng</th><th>Chỉ tiêu (Tr)</th><th>Thực hiện (Tr)</th><th>% TH</th><th>Trạng thái</th><th style="text-align:left">Đại sứ trưng bày</th></tr></thead><tbody>${rows||'<tr><td colspan="9">Không có KH</td></tr>'}</tbody></table></div><div class="note" style="margin-top:6px">Chỉ tiêu KH = cột TARGET KH trong sheet MCP; thực hiện = doanh số KH trong tháng; % TH so với tiến độ thời gian (xanh = đạt nhịp). Tổng chỉ tiêu KH của một ĐDKD có thể lệch chỉ tiêu KPI của ĐDKD.</div></div>`}
 /* ---- 6. Kênh & nhóm VIP ---- */
 function ovVip(){
  const O=window.T11_DATA.ov,R=ovReps(),prog=DATA.meta.progress||.04,mode=V11.ov.vip;
