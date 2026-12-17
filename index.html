@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612102182";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612102183";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -4536,7 +4536,7 @@ function wdCust(reps){const D=window.T11_DATA,sc=D.fxScope||'';return D.cust.fil
 function wdCt(reps){return DATA.kpis.filter(k=>reps.includes(k.rep)).reduce((s,k)=>s+(k.target||0),0)}
 function wdAgg(recs){
  const reps=recs.map(r=>r.rep),C=wdCust(reps),off=C.filter(c=>/Off/.test(c.ch)),on=C.filter(c=>!/Off/.test(c.ch));
- const A={reps:reps,n:reps.length,ct:wdCt(reps),ds:C.reduce((s,c)=>s+c.ds,0),mcp:C.length,buy:C.filter(c=>c.ds>0).length,mcpOff:off.length,mcpOn:on.length,actOff:off.filter(c=>c.ds>0).length,actOn:on.filter(c=>c.ds>0).length,
+ const A={reps:reps,n:reps.length,ct:wdCt(reps),ds:DATA.kpis.filter(k=>reps.includes(k.rep)).reduce((s,k)=>s+(k.actual||0),0),dsMcp:C.reduce((s,c)=>s+c.ds,0),mcp:C.length,buy:C.filter(c=>c.ds>0).length,mcpOff:off.length,mcpOn:on.length,actOff:off.filter(c=>c.ds>0).length,actOn:on.filter(c=>c.ds>0).length,
   xanh:0,vang:0,tea:0,chn:{},cats:{},vip:{},onoff:{on:[0,0,0,0,0],off:[0,0,0]},ont:{},ontAso:0,tree:{}};
  ['all','xm','offall','off','on','meat'].forEach(k=>A.chn[k]=[0,0,0]);
  ['VIPSI','VIP3','VIP5','LE','ON'].forEach(k=>A.vip[k]=[0,0,0]);ON7.forEach(k=>A.ont[k]=[0,0]);
