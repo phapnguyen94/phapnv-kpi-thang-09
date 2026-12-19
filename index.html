@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202612102196";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202612102197";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -3355,7 +3355,7 @@ function v11Mount(fn){
    if(t.closest('[data-v-shot]')){const b=[...document.querySelectorAll('button')].find(z=>/Chụp ảnh$/.test(z.textContent.trim())&&!z.dataset.vShot);if(b)b.click();return}
    if(t.closest('.det'))return;
    if(x=t.closest('[data-v-team-toggle]')){const n=x.dataset.vTeamToggle,S=state.view==='combo'?V11.cb:state.view==='growth'?V11.gr:state.view==='display'?V11.dp:V11.mb;S.tOpen.has(n)?S.tOpen.delete(n):S.tOpen.add(n);run();return}
-   if(x=t.closest('[data-v-rep-toggle]')){const n=x.dataset.vRepToggle,S=state.view==='combo'?V11.cb:state.view==='growth'?V11.gr:state.view==='display'?V11.dp:V11.mb;S.open.has(n)?S.open.delete(n):S.open.add(n);run()}
+   if(x=t.closest('[data-v-prog-toggle]')){const n=x.dataset.vProgToggle,S=V11.dp;S.pOpen=S.pOpen||new Set();S.pOpen.has(n)?S.pOpen.delete(n):S.pOpen.add(n);run();return}    if(x=t.closest('[data-v-rep-toggle]')){const n=x.dataset.vRepToggle,S=state.view==='combo'?V11.cb:state.view==='growth'?V11.gr:state.view==='display'?V11.dp:V11.mb;S.open.has(n)?S.open.delete(n):S.open.add(n);run()}
   });}
 }
 
@@ -4486,7 +4486,7 @@ function v11Disp(){
   return `<div class="det"><div class="tools"><b class="lb">${esc2(rep)} · ${L.length} suất trưng bày</b>${bt('todo','Chưa chụp')}${bt('lt6','Chưa đủ 6 bộ')}${bt('six','Đạt ≥6 bộ')}${bt('no','Không được tham gia')}${bt('all','Tất cả')}</div>${dc}<div class="wrap"><table class="st2"><thead><tr><th>Khách hàng</th><th>Chương trình · Mức</th><th>Chỉ tiêu</th><th>Thực hiện</th><th>%</th><th>Bộ chụp</th><th>DDKD chụp</th><th>Bộ duyệt</th><th>Trạng thái</th></tr></thead><tbody>${rows||'<tr><td colspan="9">Không có suất phù hợp</td></tr>'}</tbody></table></div></div>`};
  const body=treeRows(I,'rep',cells,detail,g);
  const T=I,el=T.filter(x=>x.el).length,cp=T.filter(x=>x.cap>0).length,six=T.filter(x=>x.six).length,ct=sm(T,'tgt'),th=sm(T,'th');
- const t2=pgs.map(p=>{const L=I0.filter(x=>x.pg===p);return `<tr><td class="nm" style="text-align:left">${esc2(p)}</td>${cells(L)}</tr>`}).join('')+`<tr class="tot"><td class="nm" style="text-align:left">Tổng</td>${cells(I0)}</tr>`;
+ V11.dp.pOpen=V11.dp.pOpen||new Set();const t2=pgs.map(p=>{const L=I0.filter(x=>x.pg===p),po=V11.dp.pOpen.has(p);let h=`<tr class="rep" data-v-prog-toggle="${esc2(p)}" style="cursor:pointer"><td class="nm" style="text-align:left">${po?'▾':'▸'} ${esc2(p)}</td>${cells(L)}</tr>`;if(po){[...new Set(L.map(x=>x.rep))].sort((a,b)=>sm(L.filter(x=>x.rep===b),'tgt')-sm(L.filter(x=>x.rep===a),'tgt')).forEach(r=>{h+=`<tr><td class="nm" style="text-align:left;padding-left:30px">${esc2(r)}</td>${cells(L.filter(x=>x.rep===r))}</tr>`})}return h}).join('')+`<tr class="tot"><td class="nm" style="text-align:left">Tổng</td>${cells(I0)}</tr>`;
  const pb=(k,t)=>`<button class="btn ${pf===k?'on':''}" data-v-dpprog="${esc2(k)}">${t}</button>`;
  V11.host().innerHTML=`<div id="v11"><div class="h1">TRACKING TRƯNG BÀY – THÁNG 11/2026</div><div class="sub">Tính từ sheet T.Bày đến ${(window.T11_DATA.meta.updated||'').slice(0,5)} · ${scopeLabel()}${V11.team==='Lê Ngọc Dự'?' · <b style="color:#d6244f">Team Dự chưa có dữ liệu trưng bày trong file</b>':''}</div>${v11Filter()}
  <div class="cards"><div class="kc"><small>Suất chương trình</small><b>${N0(T.length)}</b><span>${N0(new Set(T.map(x=>x.c)).size)} KH · hợp lệ ${N0(el)} · không tham gia ${N0(T.length-el)}</span></div><div class="kc c2"><small>Suất đã chụp hình</small><b>${P1(T.length?cp/T.length:0)}</b><div class="bar"><i style="width:${Math.min(100,T.length?cp/T.length*100:0)}%"></i></div><span>${N0(cp)} / ${N0(T.length)} suất · chưa chụp ${N0(T.filter(x=>x.el&&x.cap<=0).length)} (hợp lệ)</span></div><div class="kc c3"><small>Suất đạt ≥6 bộ duyệt</small><b style="color:#168a52">${N0(six)}</b><span>${P1(T.length?six/T.length:0)} tổng suất · bộ duyệt ${N0(sm(T,'ok'))}</span></div><div class="kc c4"><small>DS tích lũy / chỉ tiêu</small><b>${P1(ct?th/ct:0)}</b><span>${M1(th)} / ${M1(ct)} Tr</span></div></div>
