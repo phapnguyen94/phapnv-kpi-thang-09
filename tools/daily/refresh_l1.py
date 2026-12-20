@@ -29,6 +29,6 @@ for c in T['cust']:
 s=s[:i]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+s[i+e:]
 i=s.index('"2026-12":{"meta"')+len('"2026-12":');_,e=dec.raw_decode(s[i:]);s=s[:i]+json.dumps(ND,ensure_ascii=False,separators=(',',':'))+s[i+e:]
 k='window.BN12=';i=s.index(k)+len(k);_,e=dec.raw_decode(s[i:]);s=s[:i]+json.dumps(NB,ensure_ascii=False,separators=(',',':'))+s[i+e:]
-s=s.replace('T12_26_Tracking_KPI_9.xlsx (bản 18/12, số liệu đến 18/12)','T12_26_Tracking_KPI_10.xlsx (bản 20/12, số liệu đến %s)'%UPD)
+s=s.replace('T12_26_Tracking_KPI_10.xlsx (bản 20/12, số liệu đến 19/12)','T12_26_Tracking_KPI_11.xlsx (bản 20/12 tối, số liệu đến %s)'%UPD)
 m=re.search(r'var B="(\d+)"',s);nb=str(int(m.group(1))+1);s=s.replace(m.group(0),'var B="%s"'%nb)
 open(p,'w',encoding='utf8').write(s);open('/home/claude/phapnv-kpi-thang-09/version.json','w').write(json.dumps({"build":nb}));print('done',nb)
