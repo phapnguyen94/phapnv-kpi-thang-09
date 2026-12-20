@@ -65,9 +65,9 @@ def cmp(A,B,path=''):
     return n,t
 if __name__=='__main__':
     O={'ov':T['ov'],'ovW':T['ovW']}
-    B=recompute(T,'17');print('ov khớp số cũ 17/12:',cmp(T['ov'],B['ov']),'ovW',cmp(T['ovW'],B['ovW']))
+    B=recompute(T,'18');print('ov khớp số cũ 18/12:',cmp(T['ov'],B['ov']),'ovW',cmp(T['ovW'],B['ovW']))
     if len(sys.argv)>1:
-        C=recompute(T,'18');print('đổi so với 17:',cmp(B['ov'],C['ov']))
+        C=recompute(T,'19');print('đổi so với 18:',cmp(B['ov'],C['ov']))
         p='/home/claude/phapnv-kpi-thang-09/index.html';s2=open(p,encoding='utf8').read();k='window.T12_DATA=';i=s2.index(k)+len(k);T0,e=dec.raw_decode(s2[i:])
         T0['ov']=C['ov'];T0['ovW']=C['ovW']
         s2=s2[:i]+json.dumps(T0,ensure_ascii=False,separators=(',',':'))+s2[i+e:]
