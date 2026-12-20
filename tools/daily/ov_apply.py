@@ -19,7 +19,7 @@ def recompute(Tin,upto):
         rep=r[3];k=str(r[16]);c=cust.get(k)
         lk=leafkey2(r)
         for who in((rep,None),)+(((keyw(rep,k)),) if c else ()):
-            x=leaf[(who,)+lk];x[0]+=f(r[35]);x[1].add(k);x[2]+=1;x[3].add(r[6])
+            x=leaf[(who,)+lk];x[0]+=f(r[32]);x[1].add(k);x[2]+=1;x[3].add(r[6])
             if c:
                 if 'On' in c['ch']:
                     m=onm[who];m[0].add(k);m[1].add(r[6])
@@ -27,7 +27,7 @@ def recompute(Tin,upto):
                 else:
                     m=offm[who];m[0].add(k);m[1].add(r[6])
                 t='LE' if c['type']=='LẺ' else c['type']
-                key=(who,'ON' if 'On' in c['ch'] else t);vm=vipm[key];vm[0]+=f(r[35]);vm[1].add(k)
+                key=(who,'ON' if 'On' in c['ch'] else t);vm=vipm[key];vm[0]+=f(r[32]);vm[1].add(k)
     def fill(node,who):
         for ng,nv in node['tree'].items():
             tt=[0.0,0,0,0]

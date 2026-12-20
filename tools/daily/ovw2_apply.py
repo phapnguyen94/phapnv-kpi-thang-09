@@ -10,7 +10,7 @@ for r in dt:
     if str(r[13])[3:5]!='12' or r[37]!='N' or int(str(r[13])[:2])>int(UP):continue
     kh=str(r[16]);kk=(ward.get(kh),r[3])
     if kk[0] is None:continue
-    C[kk][r[21]]+=f(r[35])
+    C[kk][r[21]]+=f(r[32])
     okq=f(r[28])>=4 or f(r[27])>=1
     if r[21]=='Coffee' and okq:X[kk].add(kh)
     if r[23] in('08TR00038','08TR00055') and okq:V[kk].add(kh)

@@ -14,7 +14,7 @@ dt=[r for r,ok in out]
 for r,ok in out:
     kk=keyf(r)
     if kk[0] is None:continue
-    ng=r[21];off='Off' in str(r[39]);xm=ng not in('Processed Meats','Beer');d=f(r[35]);kd=(str(r[16]),str(r[13])[:2]);a=A[kk];pos=f(r[32])>0
+    ng=r[21];off='Off' in str(r[39]);xm=ng not in('Processed Meats','Beer');d=f(r[32]);kd=(str(r[16]),str(r[13])[:2]);a=A[kk];pos=f(r[32])>0
     if pos:
         a['all'][0].add(kd)
         if off:a['offall'][0].add(kd);a['pcoff'][0].add(kd)

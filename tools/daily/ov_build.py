@@ -16,7 +16,7 @@ def agg(upto):
     for r in dt:
         d=str(r[13])
         if d[3:5]!='12' or d[:2]>upto or r[37]!='N':continue
-        k=leafkey(r);x=A[(r[3],)+k];x[0]+=f(r[35]);x[1].add(str(r[16]));x[2]+=1;x[3].add(r[6])
+        k=leafkey(r);x=A[(r[3],)+k];x[0]+=f(r[32]);x[1].add(str(r[16]));x[2]+=1;x[3].add(r[6])
     return A
 if __name__=='__main__':
     A=agg('17');ok=collections.Counter();bad=[]
