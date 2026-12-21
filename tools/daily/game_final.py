@@ -13,7 +13,7 @@ CH=collections.defaultdict(float)
 from game_recalc import dt12,n11,f as ff
 for rs in(dt12,n11):
     for x in rs:
-        if x[23] in('03OT00547','03OT00558') and x[37]=='N':CH[str(x[16])]+=ff(x[27])
+        if x[23] in('03OT00545','03OT00547','03OT00558') and x[37]=='N':CH[str(x[16])]+=ff(x[27])
 FL=lambda a,b:math.floor(a+1e-6)+math.floor(b+1e-6)
 out=[];drop=[]
 for g in G:
