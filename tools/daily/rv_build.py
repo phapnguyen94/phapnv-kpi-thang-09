@@ -19,10 +19,11 @@ def daymet(d):
          'mline':len(mrows),'mkh':len({str(x[16]) for x in mrows}),
          'xanh':len(o['xanh']),'vang':len(o['vang']),'tea':len({k for k in o['tea'] if k in l7})}
     return res
-DAYS=['01','02','03','04','05','07','08','09','10','11','12','14','15','16','17','18','19']
+DAYS=['01','02','03','04','05','07','08','09','10','11','12','14','15','16','17','18','19','21']
 KPREV=None
 def build(D,KC=None,KP=None):
-    ds=[x for x in DAYS if x<=D];M={d:daymet(d) for d in ds};tg=len(ds)/27
+    ds=[x for x in DAYS if x<=D];tg=len(ds)/27
+    ds=[x for x in sorted(set(DAYS)|{'13','20'}) if x<=D];M={d:daymet(d) for d in ds}
     det=[];tot=None
     for r in reps:
         n=r['name'];b=blk[r['code']];cum=collections.Counter()

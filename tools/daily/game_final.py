@@ -6,7 +6,7 @@ p='/home/claude/phapnv-kpi-thang-09/index.html'
 s=open(p,encoding='utf8').read();dec=json.JSONDecoder()
 k='window.GAME_DATA=';i=s.index(k)+len(k);_,e=dec.raw_decode(s[i:])
 G=[dict(g) for g in OLD]
-pbk,paid,ck,co=agg('BaoCaoCTtheoDon_8.xlsx',range(18,26))
+pbk,paid,ck,co=agg('BaoCaoCTtheoDon_9.xlsx',range(18,27))
 t,info=purchases()
 import collections
 CH=collections.defaultdict(float)

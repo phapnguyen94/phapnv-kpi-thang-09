@@ -9,7 +9,7 @@ def vg(rows):
         if r[21]=='Coffee' and okq:xs.add(str(r[16]))
         if r[23] in('08TR00038','08TR00055') and okq:vs.add(str(r[16]))
     return len(vs),len(xs)
-days=['%02d'%d for d in range(1,19)]
+days=['%02d'%d for d in range(1,22)]
 byrd=collections.defaultdict(list)
 for r in dt:
     if str(r[13])[3:5]=='12':byrd[(r[3],str(r[13])[:2])].append(r)
