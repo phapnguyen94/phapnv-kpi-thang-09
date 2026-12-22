@@ -50,9 +50,9 @@ def cmp(A,B):
             t+=1;n+=abs(a-b)<1
     w(A,B);return n,t
 if __name__=='__main__':
-    B=recompute(A,'20');print('so với dữ liệu cũ (20/12): khớp',cmp(A,B))
-    C=recompute(A,'21');print('21 vs 20',cmp(B,C))
-    C['meta']['asOf']='21/12/2026';C['meta']['passed']=18
+    B=recompute(A,'21');print('so với dữ liệu cũ (21/12): khớp',cmp(A,B))
+    C=recompute(A,'22');print('22 vs 21',cmp(B,C))
+    C['meta']['asOf']='22/12/2026';C['meta']['passed']=19
     p='/home/claude/phapnv-kpi-thang-09/index.html';s2=open(p,encoding='utf8').read()
     k='<script id="aso-drill-data-12" type="application/json">';i=s2.index(k)+len(k);_,e=dec.raw_decode(s2[i:])
     s2=s2[:i]+json.dumps(C,ensure_ascii=False,separators=(',',':'))+s2[i+e:]
