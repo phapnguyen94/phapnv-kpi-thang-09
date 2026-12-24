@@ -5,7 +5,7 @@ p='/home/claude/phapnv-kpi-thang-09/index.html'
 s=open(p,encoding='utf8').read();dec=json.JSONDecoder()
 k='window.T12_DATA=';i=s.index(k)+len(k);T,e=dec.raw_decode(s[i:])
 cust={c['c'] for c in T['cust']}
-new=build_cev(dt,cust,'2026-12-22')
+new=build_cev(dt,cust,'2026-12-23')
 have={(x['c'],x['d'],x['g']) for x in new}
 keep=[o for o in T['cev'] if (o['c'],o['d'],o['g']) not in have]
 print('giữ lại sự kiện cũ không dựng lại được:',keep)
