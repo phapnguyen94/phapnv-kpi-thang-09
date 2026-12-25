@@ -7,6 +7,15 @@ s=open(p,encoding='utf8').read();dec=json.JSONDecoder()
 k='window.T12_DATA=';i=s.index(k)+len(k);T,e=dec.raw_decode(s[i:])
 pr={r['name'] for r in T['reps'] if 'Pháp' in r['team']}
 new=build_dp(S['k9']['T.Bày'],pr)
+import collections
+dt=S['k9']['DT Onetech'][4:];hm=collections.defaultdict(float)
+for x in dt:
+    if x[37]=='N' and x[21]=='Home Care' and ('Chanté' in str(x[22]) or 'Joins' in str(x[22])):hm[str(x[16])]+=float(x[35] or 0)
+nh=0
+for d in new:
+    if 'Mỹ Phẩm' in d['prog'] and d.get('el') and not d['thd']:
+        v=hm.get(str(d['c']),0.0);d['th']=d['thd']=v;nh+=1
+print('HMP tự tính từ DT (file chưa có TH):',nh,round(sum(d['thd'] for d in new if 'Mỹ Phẩm' in d['prog'])/1e6,1),'tr')
 print(len(T['dp']),'->',len(new),{x:round(sum(d[x] for d in new)/(1e6 if x in('tgd','thd') else 1),1) for x in('tgd','thd','shots','ok','cap','six','el')})
 T['dp']=new
 s=s[:i]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+s[i+e:]

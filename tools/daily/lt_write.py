@@ -9,13 +9,13 @@ def dsx3(upto):
 # validate 17 Pháp again with ds total
 res=compute('19');t=dsx3('19')
 print('validate Pháp:',sum(1 for x in rows if x['ss']=='Nguyễn Văn Pháp' and res[x['id']]['st']==x['st'] and abs(t[x['id']]-x['ds'])<1),'/102')
-res=compute('24');t=dsx3('24')
+res=compute('25');t=dsx3('25')
 for x in rows:
     c=res[x['id']];x['st']=c['st'];x['ds']=t[x['id']];x['tra']=c['tra']
     for k in('dtra','otra','str'):
         if k in c:x[k]=c[k]
         else:x.pop(k,None)
-L['last']='2026-12-24'
+L['last']='2026-12-25'
 print(collections.Counter(x['st'] for x in rows),collections.Counter((x['ss'][-4:],x['st']) for x in rows))
 p='/home/claude/phapnv-kpi-thang-09/index.html'
 s2=open(p,encoding='utf8').read()

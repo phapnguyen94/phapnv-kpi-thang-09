@@ -27,7 +27,7 @@ idx={kh['c']:kh for kh in M['kh']}
 for (c,d,g),e_ in cevk.items():
     kh=idx.get(c)
     if kh and d in dsel:kh['cb'][d]=[len(gor.get((c,d,g),())) or 1,e_['q'],g]
-print('day24 tổng Pháp',round(sum(r['day'].get('24',0) for r in M['reps'] if r['ss']=='Nguyễn Văn Pháp')/1e6,1),'tr; KH có đơn 18:',sum(1 for k_ in M['kh'] if k_['o'].get('24')),'cb18',sum(1 for k_ in M['kh'] if '24' in k_['cb']))
+print('day25 tổng Pháp',round(sum(r['day'].get('25',0) for r in M['reps'] if r['ss']=='Nguyễn Văn Pháp')/1e6,1),'tr; KH có đơn 18:',sum(1 for k_ in M['kh'] if k_['o'].get('25')),'cb18',sum(1 for k_ in M['kh'] if '24' in k_['cb']))
 s=s[:i]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+s[i+e:]
 m=re.search(r'var B="(\d+)"',s);nb=str(int(m.group(1))+1);s=s.replace(m.group(0),'var B="%s"'%nb)
 open(p,'w',encoding='utf8').write(s);open('/home/claude/phapnv-kpi-thang-09/version.json','w').write(json.dumps({"build":nb}));print(nb)
