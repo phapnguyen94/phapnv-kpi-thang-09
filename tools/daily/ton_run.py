@@ -24,6 +24,14 @@ for ma,p in P.items():
     rows.append(r);print('thêm dòng',ma,r['ten'],r.get('gia'),r.get('est'))
 for r in rows:
     if r['ma']=='02XX00215' and not r['gia']:r.update(gia=75600.0,quy=4.0,est=1)
+_sib={'02OM':'02OM00770','03OT':None,'02XX':'02XX00312'}
+_by={r['ma']:r for r in rows}
+for r in rows:
+    if r['g']=='posm' and not r['ma'].startswith('97'):
+        pre=r['ma'][:4]
+        sb=[x for x in rows if x['g']=='sku' and x['ma'].startswith(pre) and x['ma']!=r['ma']]
+        sb=_by.get(_sib.get(pre) or '') or (sb[0] if sb else None)
+        if sb:r.update(g='sku',nganh=sb['nganh'],dvc=sb['dvc'],dvl=sb['dvl']);print('đưa về hàng bán',r['ma'],sb['nganh'],sb['dvc'],sb['dvl'])
 new=apply(rows,P,old)
 print('mã chờ ko có trong tồn:',new)
 print('tiền tồn',round(sum(r['tien'] for r in rows)/1e6,1),'đang về',round(sum(r['dvt'] for r in rows)/1e6,1))
