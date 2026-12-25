@@ -31,8 +31,10 @@ for r in rows:
         pre=r['ma'][:4]
         sb=[x for x in rows if x['g']=='sku' and x['ma'].startswith(pre) and x['ma']!=r['ma']]
         sb=_by.get(_sib.get(pre) or '') or (sb[0] if sb else None)
-        if sb:r.update(g='sku',nganh=sb['nganh'],dvc=sb['dvc'],dvl=sb['dvl']);if r['ma']=='02OM00968':r['dvl']='Ly'
-        print('đưa về hàng bán',r['ma'],sb['nganh'],sb['dvc'],sb['dvl'])
+        if sb:
+            r.update(g='sku',nganh=sb['nganh'],dvc=sb['dvc'],dvl=sb['dvl'])
+            if r['ma']=='02OM00968':r['dvl']='Ly'
+            print('đưa về hàng bán',r['ma'],sb['nganh'],sb['dvc'],r['dvl'])
 new=apply(rows,P,old)
 print('mã chờ ko có trong tồn:',new)
 print('tiền tồn',round(sum(r['tien'] for r in rows)/1e6,1),'đang về',round(sum(r['dvt'] for r in rows)/1e6,1))
