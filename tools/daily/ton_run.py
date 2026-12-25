@@ -35,6 +35,8 @@ for r in rows:
             r.update(g='sku',nganh=sb['nganh'],dvc=sb['dvc'],dvl=sb['dvl'])
             if r['ma']=='02OM00968':r['dvl']='Ly'
             print('đưa về hàng bán',r['ma'],sb['nganh'],sb['dvc'],r['dvl'])
+for r in rows:
+    if r['ma']=='02OM00968':r['dvl']='Ly'
 new=apply(rows,P,old)
 print('mã chờ ko có trong tồn:',new)
 print('tiền tồn',round(sum(r['tien'] for r in rows)/1e6,1),'đang về',round(sum(r['dvt'] for r in rows)/1e6,1))
