@@ -23,7 +23,7 @@ DAYS=['01','02','03','04','05','07','08','09','10','11','12','14','15','16','17'
 KPREV=None
 def build(D,KC=None,KP=None):
     ds=[x for x in DAYS if x<=D];tg=len(ds)/27
-    ds=[x for x in sorted(set(DAYS)|{'13','20'}) if x<=D];M={d:daymet(d) for d in ds}
+    ds=[x for x in sorted(set(DAYS)|{'13','20','27'}) if x<=D];M={d:daymet(d) for d in ds}
     det=[];tot=None
     for r in reps:
         n=r['name'];b=blk[r['code']];cum=collections.Counter()
