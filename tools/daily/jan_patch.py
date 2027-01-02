@@ -42,7 +42,7 @@ function mk(t,h){var l=document.createElement('label');l.className='month-filter
 var y=mk('Năm','<select id="yearFilter"><option value="2027">2027</option><option value="2026">2026 • Dữ liệu tĩnh</option></select>');
 var c=mk('Chỉ tiêu','<div class="kseg" id="ctSeg"></div>');
 var t=mk('Team SS','<div class="kseg tm" id="tmSeg"></div>');
-[c,t].forEach(function(x){x.style.width='auto';x.style.minWidth='max-content';x.style.flex='none';var sp=x.querySelector('.kseg');sp.style.setProperty('display','inline-flex','important');sp.style.flexDirection='row'});
+[c,t].forEach(function(x){['width:auto','min-width:max-content','max-width:none','flex:none','overflow:visible'].forEach(function(q){var z=q.split(':');x.style.setProperty(z[0],z[1],'important')});x.style.marginRight='18px';var sp=x.querySelector('.kseg');sp.style.setProperty('display','inline-flex','important');sp.style.flexDirection='row'});
 fb.insertBefore(c,fb.firstChild);fb.insertBefore(t,fb.firstChild);fb.insertBefore(y,fb.firstChild);
 var ys=y.querySelector('select');ys.value='2027';
 ys.onchange=function(){if(ys.value==='2026')location.href=base+'nam-2026/'+location.search};

@@ -82,6 +82,7 @@ df=N['fund']
 for f in df:
     f['team']=DU;f['th']=0.0
     f['act']=[0,0,0]
+
 T['fund']=T['fund']+df
 ovt=T['ov'];kk0=next(iter(ovt));ovz=zz(ovt[kk0])
 for x in dr:T['ov'][x['name']]=copy.deepcopy(ovz)
@@ -92,11 +93,45 @@ if isinstance(ow,dict):
             z=zz(next(iter(v.values())))
             if isinstance(next(iter(v.values())),dict):
                 for x in dr:v[x['name']]=copy.deepcopy(z)
+
+# ---- phường + KH MCP của Dự ----
+MC=S['MCP'];byrep={}
+for r in MC[5:]:
+    if r[0]=='' :continue
+    byrep.setdefault(str(r[12]).strip(),[]).append(r)
+byrep.setdefault('Vacant đang tuyển 4870',[]).extend(byrep.pop('Phạm Thị Ngọc Linh',[]))
+def topward(nm):
+    import collections as C
+    c=C.Counter(str(r[5]).strip() for r in byrep.get(nm,[]) if str(r[5]).strip())
+    return c.most_common(1)[0][0] if c else 'Vacant (chưa phân công)'
+WARD={x['name']:topward(x['name']) for x in dr}
+for x in D['monthly']:
+    if x.get('team')==DU:x['ward']=WARD.get(x['rep'],'')
+tm={x['name']:x['team'] for x in T['reps']}
+for x in T.get('ovW',[]):x['team']=tm.get(x['rep'],PH)
+if isinstance(T.get('ovW'),list) and T['ovW']:
+    z=zz(T['ovW'][0])
+    for x in dr:
+        o=copy.deepcopy(z);o.update(w=WARD[x['name']],rep=x['name'],team=DU);T['ovW'].append(o)
+ct=T['cust'][0];cz=copy.deepcopy(ct);cz.update(prog=[],got={},dsu=[])
+wkm={'Odd Week':'odd','Even Week':'even'}
+names={x['name'] for x in dr};nc=0
+for nm in names:
+    for r in byrep.get(nm,[]):
+        o=copy.deepcopy(cz)
+        o.update(c=str(r[0]),n=str(r[1]),rep=nm,team=DU,visit=str(r[13]),freq=str(r[14]),type=str(r[15]),ch=str(r[7]),l3=str(r[9]),tgt=n(r[19]) if len(r)>19 else 0,m30=0,tx=0,ds=0,od=0,pc=0,cq=0,tq=0,m31=0,addr=str(r[4]),ward=str(r[5]).strip(),vt=str(r[6]),wk=wkm.get(str(r[16]),'both'))
+        T['cust'].append(o);nc+=1
+print('Dự cust',nc,sorted(set(WARD.values())))
+print('fxScope',T.get('fxScope'));T['fxScope']=''
 s=s[:a0]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+s[a0+e:]
 def R(x,y):
     global s
     if x not in s:print('MISS',x[:70]);return
     s=s.replace(x,y)
+R("function wdRecs(){const D=window.T11_DATA;return (D.ovW||[]).filter(x=>!V11.rep||x.rep===V11.rep)}","function wdRecs(){const D=window.T11_DATA;return (D.ovW||[]).filter(x=>(!V11.team||x.team===V11.team)&&(!V11.rep||x.rep===V11.rep))}")
+R("function ovChartTH(){\n const K=DATA.kpis.filter(k=>inScope({team:k.team,rep:k.rep}))","function ovChartTH(){return ['Nguyễn Văn Pháp','Lê Ngọc Dự'].map(ovChartTH1).join('')}\nfunction ovChartTH1(TM){\n const K=DATA.kpis.filter(k=>k.team===TM&&inScope({team:k.team,rep:k.rep}))")
+R("const sum=DATA.kpis.reduce((s,k)=>s+k.actual,0),ct=DATA.kpis.reduce((s,k)=>s+k.target,0);","const sum=K.reduce((s,k)=>s+k.actual,0),ct=K.reduce((s,k)=>s+k.target,0);")
+R('<div class="ovch"><b>Team SS Pháp</b><span>TH / CHỈ TIÊU','<div class="ovch"><b>${TN[TM]}</b><span>TH / CHỈ TIÊU')
 R("DATA.meta.team || 'Nguyễn Văn Pháp'","(DATA.meta.team===''?'':(DATA.meta.team || 'Nguyễn Văn Pháp'))")
 R("DATA.meta.team||'Nguyễn Văn Pháp'","(DATA.meta.team===''?'':(DATA.meta.team||'Nguyễn Văn Pháp'))")
 R("const V11={wk:'all',team:'Nguyễn Văn Pháp'","const V11={wk:'all',team:''")
@@ -104,6 +139,16 @@ R("SS Pháp · Nguyễn Văn Pháp</option>","${PHAP_TEAM?TN[PHAP_TEAM]:'Cả 2 
 R("TEAM SS PHÁP · T'+'1/2027","'+(PHAP_TEAM&&TN[PHAP_TEAM]?TN[PHAP_TEAM].toUpperCase():'CẢ 2 TEAM SS')+' · T'+'1/2027")
 R("NPP Tâm Hạnh → Team SS Pháp → ĐDKD'","NPP Tâm Hạnh → '+(PHAP_TEAM&&TN[PHAP_TEAM]?TN[PHAP_TEAM]:'Cả 2 team SS')+' → ĐDKD'")
 R("KPI THÁNG T1 • Team SS Pháp •","KPI THÁNG T1 • Tổng 2 team SS •")
+R("cat:bar+v11FundTable(B,rows,callMap,'B')","cat:(window.kxCatBlock?kxCatBlock():'')+bar+v11FundTable(B,rows,callMap,'B')")
+
+R("V11.ff={open:new Set(),tOpen:new Set(['Nguyễn Văn PhápA','Nguyễn Văn PhápB','Nguyễn Văn PhápO'])}","V11.ff={open:new Set(),tOpen:new Set(['Nguyễn Văn PhápA','Nguyễn Văn PhápB','Nguyễn Văn PhápO','Lê Ngọc DựA','Lê Ngọc DựB','Lê Ngọc DựO'])}")
+R("const t='Nguyễn Văn Pháp',o=V11.ff.tOpen.has(t+'O');\n h+=`<tr class=\"team\" data-v-team-toggle=\"${esc2(t+'O')}\"><td class=\"nm gs\">${o?'▾':'▸'} ${TN[t]} (${R.length})</td>${cells(R)}</tr>`;\n if(o)R.slice()","const tmx={};D.fund.forEach(x=>tmx[x.name]=x.team);\n ['Nguyễn Văn Pháp','Lê Ngọc Dự'].forEach(t=>{const R1=R.filter(r=>tmx[r]===t);if(!R1.length)return;const o=V11.ff.tOpen.has(t+'O');\n h+=`<tr class=\"team\" data-v-team-toggle=\"${esc2(t+'O')}\"><td class=\"nm gs\">${o?'▾':'▸'} ${TN[t]} (${R1.length})</td>${cells(R1)}</tr>`;\n if(o)R1.slice()")
+R("</tr>`:'')});\n return h}","</tr>`:'')})});\n return h}")
+R("const t='Nguyễn Văn Pháp',L=rows.filter(x=>x.team===t);\n if(L.length){const o=F.tOpen.has(t+id);","['Nguyễn Văn Pháp','Lê Ngọc Dự'].forEach(t=>{const L=rows.filter(x=>x.team===t);\n if(L.length){const o=F.tOpen.has(t+id);")
+R("${cellsOf([x])}</tr>`})}\n return `<div class=\"wrap fundwrap","${cellsOf([x])}</tr>`})}});\n return `<div class=\"wrap fundwrap")
+
+R("function ovChartTH(){","function shortRep(r){const w=String(r).trim().split(/\\s+/),l=w[w.length-1];const c=DATA.kpis.filter(k=>String(k.rep).trim().split(/\\s+/).slice(-1)[0]===l).length;return (c>1&&w.length>1)?w[w.length-2].charAt(0).toUpperCase()+'.'+l:l}\nfunction ovChartTH(){")
+R("esc2(String(p[2].rep).split(' ').slice(-1)[0])","esc2(shortRep(p[2].rep))")
 R("function scopeLabel(){return 'Team SS Pháp'}","function scopeLabel(){return PHAP_TEAM&&TN[PHAP_TEAM]?TN[PHAP_TEAM]:'Cả 2 team SS'}")
 R("""<button class="btn on" data-v-team="Nguyễn Văn Pháp">Team SS Pháp</button>""","""${[['','Cả 2 team'],['Nguyễn Văn Pháp','Team SS Pháp'],['Lê Ngọc Dự','Team SS Dự']].map(a=>`<button class="btn ${V11.team===a[0]?'on':''}" data-v-team="${a[0]}">${a[1]}</button>`).join('')}""")
 R("<b>${V11.rep||TN['Nguyễn Văn Pháp']}</b>","<b>${V11.rep||(V11.team?TN[V11.team]:'Cả 2 team SS')}</b>")
