@@ -1,0 +1,92 @@
+<style id="y27-css">
+.y7{max-width:1500px;margin:0 auto 30px}
+.y7-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.y7-seg{display:inline-flex;background:#ece4de;border-radius:12px;padding:3px;gap:2px}
+.y7-seg button{border:0;background:transparent;border-radius:10px;padding:8px 14px;font:700 13px Manrope,system-ui,sans-serif;color:#5a514b;cursor:pointer}
+.y7-seg button.on{background:#ef5c06;color:#fff;box-shadow:0 2px 6px rgba(239,92,6,.35)}
+.y7-lab{font:700 11px Manrope,system-ui,sans-serif;color:#8a7f77;letter-spacing:.05em;margin-right:-4px}
+.y7-scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.y7-sc{border:2px solid #e6ddd6;background:#fff;border-radius:16px;padding:14px 18px;cursor:pointer;text-align:left;font-family:inherit}
+.y7-sc.on{border-color:#ef5c06;background:#fff6f0;box-shadow:0 4px 14px rgba(239,92,6,.18)}
+.y7-sc b{display:block;font:800 22px Manrope,system-ui,sans-serif;color:#1f2a5c}.y7-sc.on b{color:#ef5c06}
+.y7-sc small{display:block;color:#8a7f77;font-weight:700;font-size:11.5px}.y7-sc span{display:block;margin-top:6px;font-size:13px;color:#3d3834}
+.y7-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.y7-card{background:#fff;border:1px solid #e6ddd6;border-radius:14px;padding:14px 16px}
+.y7-card small{display:block;color:#8a7f77;font-weight:700;letter-spacing:.04em;font-size:11px;margin-bottom:4px}
+.y7-card b{display:block;font:800 24px Manrope,system-ui,sans-serif;color:#1f2a5c}.y7-card span{font-size:12px;color:#6b625b}
+.y7-sec{background:#fff;border:1px solid #e6ddd6;border-radius:16px;margin-bottom:14px;overflow:hidden}
+.y7-sec h3{margin:0;padding:12px 16px;font:800 14px Manrope,system-ui,sans-serif;color:#fff;background:#1f2a5c}
+.y7-sec .note{padding:8px 16px;font-size:12px;color:#6b625b;background:#fff8f3;border-bottom:1px solid #f1e6dd}
+.y7-w{overflow:auto;max-height:70vh}
+.y7 table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+.y7 th{position:sticky;top:0;background:#2b3f8f;color:#fff;padding:8px 10px;text-align:right;font-weight:700;white-space:nowrap;z-index:2}
+.y7 th:first-child,.y7 td:first-child{text-align:left;position:sticky;left:0;z-index:1;background:#fff;min-width:170px}
+.y7 th:first-child{z-index:3;background:#2b3f8f}
+.y7 td{padding:7px 10px;text-align:right;border-bottom:1px solid #f0e8e1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.y7 tr.tot td{background:#eef2ff;font-weight:800;color:#1f2a5c}.y7 tr.tot td:first-child{background:#eef2ff}
+.y7 td.z{color:#b9b0a9}.y7 td.hi{background:#fff1e8;font-weight:800;color:#ef5c06}
+.y7 .bar{display:inline-block;width:70px;height:7px;background:#ece4de;border-radius:9px;vertical-align:middle;margin-left:6px;overflow:hidden}.y7 .bar i{display:block;height:100%;background:#2e9e6b}
+.y7 .g{color:#1c8a55;font-weight:800}.y7 .y{color:#c77d00;font-weight:800}.y7 .r{color:#c23a2b;font-weight:800}
+@media(max-width:700px){.y7-scen{grid-template-columns:1fr}}
+</style>
+<script id="y27-ui">(function(){
+var Y=window.Y27;if(!Y)return;
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var S={scen:ls('y27_scen')||'E',team:ls('y27_team')||'SS PHÁP'};if(['E','HE','O'].indexOf(S.scen)<0)S.scen='E';if(['SS PHÁP','SS DỰ','ALL'].indexOf(S.team)<0)S.team='SS PHÁP';
+var CT={E:9,HE:10,O:11},TH=12,M=Y.meta,WD=M.workingDays||27,EL=M.elapsed||0,PAY=M.pay;
+var nf=function(v,d){return (+v).toLocaleString('vi-VN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var tr=function(v){return nf(v/1e6,1)};var pc=function(v){return isFinite(v)?nf(v*100,1)+'%':'–'};
+var esc=function(x){return String(x==null?'':x).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+function reps(){return Y.rows.filter(function(r){return S.team==='ALL'||r.team===S.team})}
+function tot(){return S.team==='ALL'?Y.tot['TÂM HẠNH']:Y.tot[S.team]}
+function tname(){return S.team==='ALL'?'Toàn NPP Tâm Hạnh':S.team==='SS DỰ'?'SS Dự':'SS Pháp'}
+function cls(p){return p>=1?'g':p>=.9?'y':'r'}
+function fv(lab,v){if(v===''||v==null)return '–';if(typeof v!=='number')return esc(v);
+ if(/^%/.test(lab)||/^% /.test(lab))return pc(v);if(/\(đ\)/.test(lab))return nf(v);
+ if(Math.abs(v)>=1e6)return tr(v);if(v%1)return nf(v,Math.abs(v)<10?2:1);return nf(v)}
+function unit(lab,all){return all.some(function(v){return typeof v==='number'&&Math.abs(v)>=1e6})&&!/\(đ\)|^%/.test(lab)?' (tr)':''}
+function bar(p){return '<span class="bar"><i style="width:'+Math.max(0,Math.min(100,p*100)).toFixed(0)+'%"></i></span>'}
+function toolbar(withScen){var h='<div class="y7-bar"><span class="y7-lab">PHẠM VI</span><span class="y7-seg" id="y7team">'+[['SS PHÁP','SS Pháp'],['SS DỰ','SS Dự'],['ALL','Toàn NPP']].map(function(t){return '<button data-t="'+t[0]+'" class="'+(S.team===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</span>';
+ if(withScen)h+='<span class="y7-lab">CHỈ TIÊU</span><span class="y7-seg" id="y7scen">'+['E','HE','O'].map(function(k){return '<button data-s="'+k+'" class="'+(S.scen===k?'on':'')+'">'+k+'</button>'}).join('')+'</span>';
+ return h+'</div>'}
+function grpTable(g,sel){var cols=[];for(var j=g.a;j<g.b;j++){if(Y.sub[j]!==''||g.b-g.a===1)cols.push(j)}
+ var R=reps(),T=tot(),rows=R.map(function(r){return r.v}).concat(T?[T.v]:[]);
+ cols=cols.filter(function(j){return rows.some(function(v){return v[j]!==''&&v[j]!=null})});if(!cols.length)return '';
+ var h='<div class="y7-sec"><h3>'+esc(g.t.replace(/ T12\b/,'').slice(0,150))+'</h3><div class="y7-w"><table><thead><tr><th>ĐDKD</th>'+cols.map(function(j){var all=rows.map(function(v){return v[j]});return '<th>'+esc(Y.sub[j]||g.t)+unit(Y.sub[j],all)+'</th>'}).join('')+'</tr></thead><tbody>';
+ function line(name,v,t){return '<tr'+(t?' class="tot"':'')+'><td>'+esc(name)+'</td>'+cols.map(function(j){var x=v[j];return '<td class="'+(x===0?'z':'')+'">'+fv(Y.sub[j]||'',x)+'</td>'}).join('')+'</tr>'}
+ R.forEach(function(r){h+=line(r.name,r.v)});if(T)h+=line(tname(),T.v,1);return h+'</tbody></table></div></div>'}
+function groups(cat){return Y.groups.filter(function(g){return g.c===cat})}
+function head(t,sub){return '<div class="y7-sec" style="background:transparent;border:0"><div style="font:800 20px Manrope,system-ui,sans-serif;color:#1f2a5c">'+t+'</div><div style="font-size:13px;color:#6b625b;margin-top:2px">'+sub+'</div></div>'}
+var left=Math.max(WD-EL,0);
+function vOverview(){var ci=CT[S.scen],T=tot(),tv=T.v,ct=tv[ci],th=tv[TH],p=ct?th/ct:0,cl=Math.max(ct-th,0),need=left?cl/left:cl;
+ var h=toolbar(0)+'<div class="y7-scen">'+['E','HE','O'].map(function(k){var c=tv[CT[k]];return '<button class="y7-sc '+(S.scen===k?'on':'')+'" data-s="'+k+'"><small>CHỈ TIÊU '+k+'</small><b>'+tr(c)+' tr</b><span>TH '+tr(th)+' tr · <b style="display:inline;font-size:13px">'+pc(c?th/c:0)+'</b> · Đạt 100% lương '+nf(PAY[k]/1e6,1)+' tr</span></button>'}).join('')+'</div>';
+ h+='<div class="y7-cards"><div class="y7-card"><small>CHỈ TIÊU '+S.scen+' · '+tname().toUpperCase()+'</small><b>'+tr(ct)+' tr</b><span>'+tname()+'</span></div><div class="y7-card"><small>THỰC HIỆN</small><b>'+tr(th)+' tr</b><span>Đến '+M.updated+'</span></div><div class="y7-card"><small>% ĐẠT '+S.scen+'</small><b class="'+cls(p)+'">'+pc(p)+'</b><span>Tiến độ ngày công '+pc(WD?EL/WD:0)+'</span></div><div class="y7-card"><small>CÒN LẠI</small><b>'+tr(cl)+' tr</b><span>Cần TB '+tr(need)+' tr/ngày ('+left+' ngày còn lại)</span></div><div class="y7-card"><small>NGÀY CÔNG</small><b>'+EL+'/'+WD+'</b><span>Theo file Tracking</span></div><div class="y7-card"><small>MCP</small><b>'+nf(tv[5])+'</b><span>OFF '+nf(tv[3])+' · ON '+nf(tv[4])+'</span></div></div>';
+ h+='<div class="y7-sec"><h3>Doanh số theo ĐDKD · chỉ tiêu '+S.scen+'</h3><div class="y7-w"><table><thead><tr><th>ĐDKD</th><th>MCP OFF</th><th>MCP ON</th><th>CT '+S.scen+' (tr)</th><th>TH (tr)</th><th>% '+S.scen+'</th><th>Còn lại (tr)</th><th>Cần TB/ngày (tr)</th><th>% HE</th><th>% O</th></tr></thead><tbody>';
+ function ln(n,v,t){var c=v[ci],x=v[TH],q=c?x/c:0,l=Math.max(c-x,0);return '<tr'+(t?' class="tot"':'')+'><td>'+esc(n)+'</td><td>'+nf(v[3])+'</td><td>'+nf(v[4])+'</td><td class="hi">'+tr(c)+'</td><td>'+tr(x)+'</td><td class="'+cls(q)+'">'+pc(q)+bar(q)+'</td><td>'+tr(l)+'</td><td>'+tr(left?l/left:l)+'</td><td>'+pc(v[CT.HE]?x/v[CT.HE]:0)+'</td><td>'+pc(v[CT.O]?x/v[CT.O]:0)+'</td></tr>'}
+ reps().slice().sort(function(a,b){return b.v[ci]-a.v[ci]}).forEach(function(r){h+=ln(r.name,r.v)});h+=ln(tname(),tv,1)+'</tbody></table></div></div>';return h}
+function vTgt(){var R=reps(),T=tot();var h=toolbar(0)+head('So sánh 3 chỉ tiêu E · HE · O','Mức chênh so với E, số tiền tăng thêm và lương khi đạt 100% mỗi mức')+'<div class="y7-sec"><h3>Chỉ tiêu doanh số theo ĐDKD (triệu đồng)</h3><div class="y7-w"><table><thead><tr><th>ĐDKD</th><th>CT E</th><th>CT HE</th><th>CT O</th><th>HE − E</th><th>HE / E</th><th>O − E</th><th>O / E</th><th>Thực hiện</th><th>% E</th><th>% HE</th><th>% O</th></tr></thead><tbody>';
+ function ln(n,v,t){var e=v[9],he=v[10],o=v[11],x=v[TH];return '<tr'+(t?' class="tot"':'')+'><td>'+esc(n)+'</td><td>'+tr(e)+'</td><td>'+tr(he)+'</td><td>'+tr(o)+'</td><td>'+tr(he-e)+'</td><td>'+pc(e?he/e:0)+'</td><td>'+tr(o-e)+'</td><td>'+pc(e?o/e:0)+'</td><td>'+tr(x)+'</td><td>'+pc(e?x/e:0)+'</td><td>'+pc(he?x/he:0)+'</td><td>'+pc(o?x/o:0)+'</td></tr>'}
+ R.forEach(function(r){h+=ln(r.name,r.v)});h+=ln(tname(),T.v,1)+'</tbody></table></div><div class="note">Lương khi đạt 100%: E '+nf(PAY.E)+'đ · HE '+nf(PAY.HE)+'đ · O '+nf(PAY.O)+'đ (theo tiêu đề cột trong file Tracking).</div></div>';
+ return h+groups('le').map(function(g){return grpTable(g)}).join('')}
+function vMonthly(){var mm='';var rows=[['SS PHÁP',Y.tot['SS PHÁP']],['SS DỰ',Y.tot['SS DỰ']],['TÂM HẠNH',Y.tot['TÂM HẠNH']]];
+ var h=toolbar(1)+head('Chỉ tiêu – thực hiện theo tháng · Năm 2027','Chỉ tiêu đang xem: '+S.scen+'. Các tháng chưa có file Tracking để trống.');
+ h+='<div class="y7-sec"><h3>Năm 2027 · triệu đồng</h3><div class="y7-w"><table><thead><tr><th>Tháng</th>'+rows.map(function(r){return '<th>CT '+r[0].replace('TÂM HẠNH','NPP')+'</th><th>TH</th><th>%</th>'}).join('')+'</tr></thead><tbody>';
+ for(var i=1;i<=12;i++){var has=('2027-'+('0'+i).slice(-2))===M.month;h+='<tr><td>Tháng '+i+'</td>'+rows.map(function(r){if(!has)return '<td class="z">–</td><td class="z">–</td><td class="z">–</td>';var c=r[1].v[CT[S.scen]],x=r[1].v[TH];return '<td class="hi">'+tr(c)+'</td><td>'+tr(x)+'</td><td class="'+cls(c?x/c:0)+'">'+pc(c?x/c:0)+'</td>'}).join('')+'</tr>'}
+ return h+'</tbody></table></div></div>'}
+function gen(cats,title,sub,withScen){var g=[];cats.forEach(function(c){g=g.concat(groups(c))});return toolbar(withScen)+head(title,sub)+g.map(function(x){return grpTable(x)}).join('')}
+var V={overview:vOverview,tgt:vTgt,monthly:vMonthly,
+ aso:function(){return gen(['nganh'],'Doanh số theo ngành hàng','Chỉ tiêu, thực hiện và % đạt của 9 ngành (triệu đồng)')},
+ bonus:function(){return gen(['nentang'],'KPI nền tảng & thưởng ĐDKD','ASO, Trận Xanh, Trận Vàng, PC, LPPC, PC ON, ON 7 loại hình')},
+ growth:function(){return gen(['growth'],'Gắn kết · Tăng doanh số','Các chương trình tăng doanh số theo ngành')},
+ combo:function(){return gen(['combo'],'Combo','Combo OFF, ON và Nhà hàng')},
+ mbs:function(){return gen(['hv'],'Chương trình hội viên doanh nhân Masan','Quầy đạt NV1, NV2 và thưởng dự kiến')},
+ display:function(){return gen(['display'],'Trưng bày theo chương trình','Đăng ký, chụp hình, bộ hình và số ĐDKD đạt từ 6 bộ hình')},
+ mcp:function(){return gen(['mcp','chuamua'],'MCP và quầy chưa mua','Số quầy OFF, ON, active; quầy chưa mua nhiều tháng')}};
+window.__y27=function(view,month,c){if(month!==M.month||!V[view])return false;
+ var d=document.createElement('div');d.className='y7';d.innerHTML=V[view]();c.appendChild(d);
+ var rr=function(){try{window.render()}catch(e){}};
+ var tb=d.querySelector('#y7team');if(tb)tb.onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;S.team=b.dataset.t;ss('y27_team',S.team);rr()};
+ var sb=d.querySelector('#y7scen');if(sb)sb.onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;S.scen=b.dataset.s;ss('y27_scen',S.scen);rr()};
+ [].forEach.call(d.querySelectorAll('.y7-sc'),function(b){b.onclick=function(){S.scen=b.dataset.s;ss('y27_scen',S.scen);rr()}});
+ return true};
+})();</script>
