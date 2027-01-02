@@ -9,7 +9,7 @@ O=json.load(open('/tmp/w/old_T12.json'));D=json.load(open('/tmp/w/old_D12.json')
 N=build_l1(S['k9'],O,UPD,EL)
 for h,o in zip(N['hv'],O['hv']):
     if o.get('cap') is None:h['cap']=None
-ND,_,_,_=build_l2(S['k9'],D,UPD,EL,S['k9']['DT Onetech'][4:],So['k7'])
+ND,_,_,_=build_l2(S['k9'],D,UPD,EL,[],So['k7'])
 act=sum(x['actual'] for x in ND['kpis']);mcpT=sum(m['totalSales'] for m in ND['mcp'])
 ND['meta']['salesReconciliation'].update(kpiTotal=act,mcpTotal=mcpT,difference=mcpT-act)
 print('team actual',act,'mcp',mcpT)

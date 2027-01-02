@@ -1,3 +1,5 @@
+import os
+YR=os.environ.get('YR','2026');YM=os.environ.get('YM','2026-12')
 import json,copy,pickle,collections,sys
 sys.path.insert(0,'/tmp/w')
 from l1 import cmp
@@ -43,16 +45,16 @@ def build_l2(S,Dold,upd,elapsed,dt_orders,K7S=None):
     for r in dt_orders:
         if r[13] and r[16]!='':
             d=str(r[13])[:10]
-            if d[3:5]=='12' and d[:2]<=upd[:2]:by[str(r[16])].add(d[:2])
+            if d[3:5]==os.environ.get('MM','12') and d[:2]<=upd[:2]:by[str(r[16])].add(d[:2])
     for o in D['mcp']:
         r=mr.get(o['customerCode'])
         if not r:continue
         for k,j in mm_.items():o[k]=n(r[j])
         o['purchased']=o['totalSales']>0;o['tea365Purchased']=o['tea365Sales']>0
-        ds=sorted(by.get(o['customerCode'],set()));o['ordDates']=','.join(ds);o['ordDays']=len(ds);o['ordLast']=('2026-12-'+ds[-1]) if ds else o['ordLast'] if False else (('2026-12-'+ds[-1]) if ds else '')
+        ds=sorted(by.get(o['customerCode'],set()));o['ordDates']=','.join(ds);o['ordDays']=len(ds);o['ordLast']=(YM+'-'+ds[-1]) if ds else o['ordLast'] if False else ((YM+'-'+ds[-1]) if ds else '')
     # meta
-    mt=D['meta'];mt['updated']=upd+'/2026';mt['elapsedDays']=float(elapsed) if isinstance(mt['elapsedDays'],float) else elapsed;mt['progress']=round(elapsed/mt['workingDays'],4);mt['salesUpdated']=upd+'/2026';mt['ordAsOf']='2026-12-'+upd[:2]
-    mt['title']=mt['title'].replace(Dold['meta']['updated'],upd+'/2026')
+    mt=D['meta'];mt['updated']=upd+'/'+YR;mt['elapsedDays']=float(elapsed) if isinstance(mt['elapsedDays'],float) else elapsed;mt['progress']=round(elapsed/mt['workingDays'],4);mt['salesUpdated']=upd+'/'+YR;mt['ordAsOf']=YM+'-'+upd[:2]
+    mt['title']=mt['title'].replace(Dold['meta']['updated'],upd+'/'+YR)
     return D,mk,ma,mm_
 if __name__=='__main__':
     S=pickle.load(open('/tmp/w/S79.pkl','rb'));D=json.load(open('/tmp/w/old_D12.json'))

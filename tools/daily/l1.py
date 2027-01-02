@@ -1,3 +1,5 @@
+import os
+YR=os.environ.get('YR','2026');YM=os.environ.get('YM','2026-12')
 import json,copy,pickle,sys
 def f(x):
     if x=='' or x is None:return 0.0
@@ -5,7 +7,7 @@ def f(x):
     except:return 0.0
 def build_l1(S,O,upd,elapsed):
     N=copy.deepcopy(O)
-    N['meta'].update(updated=upd+'/2026',elapsed=elapsed,progress=round(elapsed/N['meta']['workingDays'],4))
+    N['meta'].update(updated=upd+'/'+YR,elapsed=elapsed,progress=round(elapsed/N['meta']['workingDays'],4))
     K=S['KPI THÁNG'];kr={str(r[1]):r for r in K[5:] if r[1]}
     for r in N['reps']:
         k=kr.get(r['code'])
