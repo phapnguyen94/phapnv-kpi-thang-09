@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="autoupd">(function(){var B="202701021500";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
+<head><script id="autoupd">(function(){var B="202701021715";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.build&&j.build!==B){var k="upd_"+j.build;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");fetch(location.href,{cache:"reload"}).finally(function(){location.reload()})}}).catch(function(){})}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Dashboard KPI theo tháng từ dữ liệu bán hàng thực tế" />
@@ -6897,7 +6897,7 @@ if(!window.__tfev){window.__tfev=1;document.addEventListener('click',function(e)
 
 <script id="jan-ui">(function(){try{
 var fb=document.getElementById('dashboardFilters');if(!fb)return;
-var CT="E",base=location.pathname.replace(/(nam-2026|ct-e|ct-he)\/(index\.html)?$/,'').replace(/index\.html$/,'');if(base.slice(-1)!=='/')base+='/';
+var CT="E",TM="phap",base=location.pathname.replace(/index\.html$/,'').replace(/(ct-e|ct-he)\/$/,'').replace(/(du|nam-2026)\/$/,'');if(base.slice(-1)!=='/')base+='/';
 function mk(t,h){var l=document.createElement('label');l.className='month-filter';l.innerHTML='<span>'+t+'</span>'+h;return l}
 var y=mk('Năm','<select id="yearFilter"><option value="2027">2027</option><option value="2026">2026 • Dữ liệu tĩnh</option></select>');
 var c=mk('Chỉ tiêu','<span id="ctSeg" style="display:inline-flex;gap:6px"></span>');
@@ -6905,7 +6905,9 @@ fb.insertBefore(c,fb.firstChild);fb.insertBefore(y,fb.firstChild);
 var ys=y.querySelector('select');ys.value='2027';
 ys.onchange=function(){if(ys.value==='2026')location.href=base+'nam-2026/'+location.search};
 var MP={O:'',HE:'ct-he/',E:'ct-e/'},seg=c.querySelector('#ctSeg');
-['E','HE','O'].forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.style.cssText='min-width:54px;padding:12px 16px;border-radius:12px;border:2px solid #2347b8;font:700 15px system-ui;cursor:pointer;'+(k===CT?'background:#2347b8;color:#fff':'background:#fff;color:#2347b8');b.onclick=function(){if(k!==CT)location.href=base+MP[k]+location.search};seg.appendChild(b)});
+['E','HE','O'].forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.style.cssText='min-width:54px;padding:12px 16px;border-radius:12px;border:2px solid #2347b8;font:700 15px system-ui;cursor:pointer;'+(k===CT?'background:#2347b8;color:#fff':'background:#fff;color:#2347b8');b.onclick=function(){if(k!==CT)location.href=base+(TM==='du'?'du/':'')+MP[k]+location.search};seg.appendChild(b)});
+var t=mk('Team','<span id="tmSeg" style="display:inline-flex;gap:6px"></span>');t.style.minWidth='250px';t.style.flex='none';var ts=t.querySelector('#tmSeg');ts.style.cssText='flex-direction:row;flex-wrap:nowrap;gap:6px';ts.style.setProperty('display','flex','important');fb.insertBefore(t,fb.firstChild);
+[['phap','SS Pháp',''],['du','SS Dự','du/']].forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[1];b.style.cssText='white-space:nowrap;width:auto;flex:none;padding:12px 16px;border-radius:12px;border:2px solid #0f7a4a;font:700 15px system-ui;cursor:pointer;'+(p[0]===TM?'background:#0f7a4a;color:#fff':'background:#fff;color:#0f7a4a');b.onclick=function(){if(p[0]!==TM)location.href=base+p[2]+MP[CT]+location.search};t.querySelector('#tmSeg').appendChild(b)});
 
 var ST={"traffic": "Traffic"};
 function stale(){try{var v=state.view;if(!ST[v])return;var c=document.getElementById('content');if(!c)return;
