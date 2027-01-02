@@ -43,7 +43,7 @@ lost=sum(1 for kk in A if kk not in {(o['w'],o['rep']) for o in T['ovW']});print
 tot=collections.Counter()
 for o in T['ovW']:
     for k_ in('xm','meat','off'):tot[k_+'pc']+=o['chn'][k_][0];tot[k_+'ln']+=o['chn'][k_][1]
-print({k:v for k,v in tot.items()},'LPPC xm',tot['xmln']/tot['xmpc'],'meat',tot['meatln']/tot['meatpc'])
+print({k:v for k,v in tot.items()},'LPPC xm',(tot["xmln"]/tot["xmpc"] if tot["xmpc"] else 0),'meat',(tot["meatln"]/tot["meatpc"] if tot["meatpc"] else 0))
 s=s[:i]+json.dumps(T,ensure_ascii=False,separators=(',',':'))+s[i+e:]
 s=s.replace("['all','xm','offall','off','on','meat'].forEach(k=>A.chn[k]=[0,0,0]);","['all','xm','offall','off','on','meat','pcoff','pcon'].forEach(k=>A.chn[k]=[0,0,0]);")
 s=s.replace('<td class="gs">${N0(A.chn.offall[0])}</td><td>${N0(A.chn.on[0])}</td>','<td class="gs">${N0(A.chn.pcoff[0])}</td><td>${N0(A.chn.pcon[0])}</td>')
