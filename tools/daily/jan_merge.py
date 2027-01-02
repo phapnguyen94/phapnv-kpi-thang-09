@@ -149,6 +149,7 @@ R("${cellsOf([x])}</tr>`})}\n return `<div class=\"wrap fundwrap","${cellsOf([x]
 
 R("function ovChartTH(){","function shortRep(r){const w=String(r).trim().split(/\\s+/),l=w[w.length-1];const c=DATA.kpis.filter(k=>String(k.rep).trim().split(/\\s+/).slice(-1)[0]===l).length;return (c>1&&w.length>1)?w[w.length-2].charAt(0).toUpperCase()+'.'+l:l}\nfunction ovChartTH(){")
 R("esc2(String(p[2].rep).split(' ').slice(-1)[0])","esc2(shortRep(p[2].rep))")
+R("const n=x.dataset.vTeamToggle,S=state.view==='combo'?V11.cb:","const n=x.dataset.vTeamToggle,S=state.view==='overview'?V11.ff:state.view==='combo'?V11.cb:")
 R("function scopeLabel(){return 'Team SS Pháp'}","function scopeLabel(){return PHAP_TEAM&&TN[PHAP_TEAM]?TN[PHAP_TEAM]:'Cả 2 team SS'}")
 R("""<button class="btn on" data-v-team="Nguyễn Văn Pháp">Team SS Pháp</button>""","""${[['','Cả 2 team'],['Nguyễn Văn Pháp','Team SS Pháp'],['Lê Ngọc Dự','Team SS Dự']].map(a=>`<button class="btn ${V11.team===a[0]?'on':''}" data-v-team="${a[0]}">${a[1]}</button>`).join('')}""")
 R("<b>${V11.rep||TN['Nguyễn Văn Pháp']}</b>","<b>${V11.rep||(V11.team?TN[V11.team]:'Cả 2 team SS')}</b>")
