@@ -154,4 +154,7 @@ R("function scopeLabel(){return 'Team SS Pháp'}","function scopeLabel(){return 
 R("""<button class="btn on" data-v-team="Nguyễn Văn Pháp">Team SS Pháp</button>""","""${[['','Cả 2 team'],['Nguyễn Văn Pháp','Team SS Pháp'],['Lê Ngọc Dự','Team SS Dự']].map(a=>`<button class="btn ${V11.team===a[0]?'on':''}" data-v-team="${a[0]}">${a[1]}</button>`).join('')}""")
 R("<b>${V11.rep||TN['Nguyễn Văn Pháp']}</b>","<b>${V11.rep||(V11.team?TN[V11.team]:'Cả 2 team SS')}</b>")
 R("V11.team=x.dataset.vTeam;V11.rep='';run();return","window.setTeam?setTeam(x.dataset.vTeam):(V11.team=x.dataset.vTeam,V11.rep='',run());return")
+R("tOpen:new Set(['Nguyễn Văn Pháp','Lê Ngọc Dự'])","tOpen:new Set()")
+R("V11.ff={open:new Set(),tOpen:new Set(['Nguyễn Văn PhápA','Nguyễn Văn PhápB','Nguyễn Văn PhápO','Lê Ngọc DựA','Lê Ngọc DựB','Lê Ngọc DựO'])}","V11.ff={open:new Set(),tOpen:new Set()}")
+R("F.tOpen.add('Nguyễn Văn PhápO')}","F.tOpen.add('Nguyễn Văn PhápO');F.tOpen.add('Lê Ngọc DựA');F.tOpen.add('Lê Ngọc DựB');F.tOpen.add('Lê Ngọc DựO')}")
 open(p,'w',encoding='utf8').write(s);print('merge ok',len(D['kpis']),len(T['reps']),len(T['fund']))
