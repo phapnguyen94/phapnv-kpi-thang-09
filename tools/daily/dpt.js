@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:1000}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+await p.goto('file:///home/claude/phapnv-kpi-thang-09/index.html');await p.waitForTimeout(3500);
+await p.evaluate(()=>document.querySelector('#nav [data-view="display"]').click());await p.waitForTimeout(3000);
+let t=await p.evaluate(()=>document.querySelector('#content').innerText);console.log(t.slice(0,500));
+await p.evaluate(()=>{const r=[...document.querySelectorAll('tr.rep')].find(x=>x.innerText.includes('Võ Văn Dũng'));r.click()});await p.waitForTimeout(1500);
+await p.evaluate(()=>{[...document.querySelectorAll('button')].find(x=>x.innerText.includes('Chưa đạt tích lũy')).click()});await p.waitForTimeout(1500);
+t=await p.evaluate(()=>document.querySelector('.det').innerText);console.log(t.slice(0,900));
+console.log('TBTN?',/TBTN Đại sứ Tết/.test(await p.evaluate(()=>document.body.innerText)));
+await p.screenshot({path:'/tmp/w/dpt.png'});console.log(errs);await b.close()})();

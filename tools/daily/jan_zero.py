@@ -150,4 +150,6 @@ for k in DD['kpis']:
     for a,v in list(k.items()):
         if isinstance(v,(int,float)) and not isinstance(v,bool) and v and (a.endswith('Actual') or a.endswith('Orders') or a.endswith('Sales') or a.endswith('Eligible')):k[a]=0.0
 s=s[:i]+json.dumps(DD,ensure_ascii=False,separators=(',',':'))+s[i+e:]
+GD=json.loads(s[s.index('window.GAME_DATA=')+17:][:0] or 'null') if False else None
+i=s.index('window.GAME_DATA=')+17;GD,e=dec.raw_decode(s[i:]);GD=z(GD);s=s[:i]+json.dumps(GD,ensure_ascii=False,separators=(',',':'))+s[i+e:]
 open(p,'w',encoding='utf8').write(s);print('kpis zero ok')

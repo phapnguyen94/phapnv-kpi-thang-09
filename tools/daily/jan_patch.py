@@ -1,3 +1,4 @@
+import os
 import re,json,sys
 CT=sys.argv[1] if len(sys.argv)>1 else 'O'
 p='/home/claude/phapnv-kpi-thang-09/index.html'
@@ -15,12 +16,15 @@ for ln in s.split('\n'):
 s='\n'.join(out)
 s=s.replace('MM()}/2026','MM()}/2027').replace('· T12/2026','· T1/2027').replace('ĐÃ BÁN T12','ĐÃ BÁN T1')
 s=s.replace('"locked":true,"month":"2026-12"','"locked":false,"month":"2026-12"')
-s=s.replace('"monthNumber":12,"locked":true','"monthNumber":1,"locked":false')
+s=s.replace('"monthNumber":12,"locked":true','"monthNumber":12,"locked":false')
+s=s.replace('window.MM=function(){var n=11;try{n=DATA.meta.monthNumber||11}catch(e){}return String(n).padStart(2,"0")}','window.MM=function(){return "01"}')
+s=s.replace("THÁNG ${(D.meta&&D.meta.monthNumber)||\'\'}","THÁNG 1")
 s=s.replace('"sourceFile":"T12_26_Tracking_KPI_9bf219.xlsx (bản chốt tháng 12, số liệu đến 31/12)"','"sourceFile":"T1_27_Tracking_KPI.xlsx (chỉ tiêu %s, chưa có đơn 2027)"'%CT)
 s=s.replace('"snapshotNote":"Tháng 12 có đơn hàng ngày 01–31/12 (27/27 ngày công) — đã chốt."','"snapshotNote":"Tháng 01/2027: chưa có đơn hàng 2027 — số thực hiện = 0, sẽ tự nhảy khi nạp file mới."')
 s=s.replace('"displayUpdated":"31/12/2026"','"displayUpdated":"02/01/2027"')
 s=s.replace('{"meta":{"asOf":"31/12/2026","passed":27,"days":27,"m":12','{"meta":{"asOf":"02/01/2027","passed":0,"days":27,"m":1')
 s=s.replace('KPI THÁNG T12','KPI THÁNG T1')
+s=s.replace("M.monthNumber+'/2026 · DỮ LIỆU '","'1/2027 · DỮ LIỆU '")
 # 3 year + chỉ tiêu selector
 import os
 ALL={'mtn':'Mục tiêu ngày','rv':'Báo cáo ngày','vt':'Báo cáo viếng thăm','fx':'Tracking 4 focus','game':'Quay game ớt','lt':'Lịch Tết – KH permanent','traffic':'Traffic','tgt':'So sánh chỉ tiêu mới – cũ','ton':'Tồn kho NPP'}
@@ -47,5 +51,5 @@ var o=window.render;if(typeof o==='function'){window.render=function(){var r=o.a
 }catch(e){}})()</script>'''%CT
 sel=sel.replace('__ST__',STALE_JSON)
 i=s.rindex('</body>');s=s[:i]+sel+s[i:]
-m=re.search(r'var B="(\d+)"',s);nb=str(int(m.group(1))+1);s=s.replace(m.group(0),'var B="%s"'%nb)
+m=re.search(r'var B="(\d+)"',s);nb=os.environ.get('BUILD') or str(int(m.group(1))+1);s=s.replace(m.group(0),'var B="%s"'%nb)
 open(p,'w',encoding='utf8').write(s);open('/home/claude/phapnv-kpi-thang-09/version.json','w').write(json.dumps({"build":nb}));print('patched',nb,len(s)/1e6)
